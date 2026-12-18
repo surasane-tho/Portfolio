@@ -258,9 +258,7 @@
               <span data-i18n="ai.kicker">Methodology &middot; How Projects Are Delivered</span>
             </div>
             <h2 class="pf-section-title" data-i18n="ai.title">AI-Assisted Engineering &amp; Project Delivery</h2>
-            <p class="pf-section-sub" data-i18n="ai.sub">
-              Acting as System Architect &amp; Project Owner inside VS Code, I orchestrate Multi-AI agents and connected plugins under strict UI/Architecture standards and automated Quality Gates&mdash;turning shop-floor problems into production-grade software in days instead of months.
-            </p>
+            <p class="pf-section-sub" data-i18n="ai.sub">Acting as System Architect &amp; Project Owner inside VS Code, I direct multiple AI coding agents under written UI/Architecture standards and automated quality gates—turning shop-floor problems into tested software shipped in small, reviewable releases.</p>
           </div>
           <span class="pf-badge pf-badge-ok" data-i18n="ai.badge">Architect-Led &middot; Standards-First</span>
         </div>
@@ -321,12 +319,10 @@
           <article class="pf-ai-card pf-ai-card-outcome" data-reveal style="--reveal-delay: 190ms">
             <div class="pf-ai-card-head">
               <span class="pf-ai-step mono">04</span>
-              <span class="pf-badge pf-badge-ok" data-i18n="ai.c4.tag">Verified Impact</span>
+              <span class="pf-badge pf-badge-ok" data-i18n="ai.c4.tag">Gates in Practice</span>
             </div>
-            <h3 class="pf-ai-card-title" data-i18n="ai.c4.title">04 &middot; Measurable Outcomes</h3>
-            <p class="pf-ai-card-desc" data-i18n="ai.c4.desc">
-              End-to-end delivery compressed from months to days or weeks with zero vendor lock-in&mdash;shipping production-grade IIoT OEE telemetry, wireless energy monitoring, and Full-Stack 4M platforms backed by repeatable architecture checks and 100% test coverage.
-            </p>
+            <h3 class="pf-ai-card-title" data-i18n="ai.c4.title">04 · Quality Gates That Catch Real Bugs</h3>
+            <p class="pf-ai-card-desc" data-i18n="ai.c4.desc">Every release passes the same gates: an architecture check (file-size limits, module boundaries, a CSS-drift ceiling against the shared design system), Stylelint, API tests on a real PostgreSQL, and Playwright E2E run 4× in a row. Recent catches before any user saw them: a UI crash when closing a form mid-edit, and a missing navigation tab on a new page.</p>
           </article>
         </div>
 
@@ -371,6 +367,7 @@
             <div class="pf-case-body">
               <div class="pf-case-meta">
                 <span class="pf-badge pf-badge-ok" data-i18n="cases.c1.tag">IIoT &middot; Real-Time OEE</span>
+                <span class="pf-badge pf-badge-info" data-i18n="cases.status.lab">Training Lab</span>
               </div>
               <h3 class="pf-case-title" data-i18n="cases.c1.title">Assembly Line OEE &mdash; Real-Time IIoT</h3>
               <div class="pf-case-points">
@@ -386,11 +383,15 @@
                     Applied from 15-day IIoT training: Assembly Line PLC &rarr; Mitsubishi FX5U over Industrial LAN &rarr; Node-RED (SLMP) &harr; MySQL &rarr; Dashboard 2.0 (http://10.x.x.x:1880/dashboard).
                   </p>
                 </div>
+                <div class="pf-case-point">
+                  <span class="pf-case-label" data-i18n="cases.decision">Key Decision</span>
+                  <p class="pf-case-text" data-i18n="cases.c1.decision">
+                    Read PLC data over SLMP as a read-only layer—no change to the line's safety logic, so monitoring can be added or removed without re-validating the machine.
+                  </p>
+                </div>
                 <div class="pf-case-point pf-case-point-impact">
                   <span class="pf-case-label" data-i18n="cases.impact">Impact</span>
-                  <p class="pf-case-text" data-i18n="cases.c1.impact">
-                    Zero change to line safety PLC logic, instant OEE visibility across shop-floor TVs &amp; supervisor tablets, and SQL-backed downtime Pareto analytics.
-                  </p>
+                  <p class="pf-case-text" data-i18n="cases.c1.impact">Lab build: live OEE (A × P × Q) dashboard from real PLC signals, with downtime events stored in SQL for Pareto analysis.</p>
                 </div>
               </div>
               <div class="pf-case-foot">
@@ -420,6 +421,7 @@
             <div class="pf-case-body">
               <div class="pf-case-meta">
                 <span class="pf-badge pf-badge-ok" data-i18n="cases.c4.tag">IIoT &middot; Wireless MQTT</span>
+                <span class="pf-badge pf-badge-info" data-i18n="cases.status.lab">Training Lab</span>
               </div>
               <h3 class="pf-case-title" data-i18n="cases.c4.title">Smart Energy Monitoring &mdash; MDB to MQTT Dashboard</h3>
               <div class="pf-case-points">
@@ -435,11 +437,15 @@
                     Applied from 15-day IIoT training: CT Clamp + Power Meter &rarr; RS-485 (Modbus RTU) &rarr; PLC &rarr; HF2211A Wi-Fi Gateway (MQTT) &rarr; Node-RED &harr; SQL &rarr; Dashboard 2.0 (http://10.x.x.x:1880/dashboard).
                   </p>
                 </div>
+                <div class="pf-case-point">
+                  <span class="pf-case-label" data-i18n="cases.decision">Key Decision</span>
+                  <p class="pf-case-text" data-i18n="cases.c4.decision">
+                    Wi-Fi MQTT gateway instead of new LAN cabling—the MDB's height and distance made cabling the main cost, and publish/subscribe keeps the dashboard decoupled from the meter.
+                  </p>
+                </div>
                 <div class="pf-case-point pf-case-point-impact">
                   <span class="pf-case-label" data-i18n="cases.impact">Impact</span>
-                  <p class="pf-case-text" data-i18n="cases.c4.impact">
-                    Bypassed costly high-elevation LAN cabling via plant Wi-Fi MQTT, delivering live kW/kWh visibility, peak-demand tracking, and historical SQL energy logs.
-                  </p>
+                  <p class="pf-case-text" data-i18n="cases.c4.impact">Lab build: live kW / kWh and peak-demand view without cabling to the board, with history logged to SQL.</p>
                 </div>
               </div>
               <div class="pf-case-foot">
@@ -470,26 +476,27 @@
             <div class="pf-case-body">
               <div class="pf-case-meta">
                 <span class="pf-badge pf-badge-info" data-i18n="cases.c2.tag">Core Platform</span>
+                <span class="pf-badge pf-badge-ok" data-i18n="cases.status.pilot">Pilot · Live Data</span>
               </div>
               <h3 class="pf-case-title" data-i18n="cases.c2.title">Multi-Department Smart Factory Core</h3>
               <div class="pf-case-points">
                 <div class="pf-case-point">
                   <span class="pf-case-label" data-i18n="cases.problem">Problem</span>
-                  <p class="pf-case-text" data-i18n="cases.c2.problem">
-                    Disconnected spreadsheets across Production, Maintenance, Quality, and Store caused duplicate master data and conflicting KPI formulas.
-                  </p>
+                  <p class="pf-case-text" data-i18n="cases.c2.problem">Master data—org units, employees, materials, machines—lived in separate department spreadsheets with duplicates, free-text typos, and no change history.</p>
                 </div>
                 <div class="pf-case-point">
                   <span class="pf-case-label" data-i18n="cases.arch">Architecture</span>
-                  <p class="pf-case-text" data-i18n="cases.c2.arch">
-                    Modular Rust (Axum) + WASM &amp; PostgreSQL platform with a single 4M Master Data schema, server-first business rules, Cost-Center RBAC, and 3-layer UI tokens.
+                  <p class="pf-case-text" data-i18n="cases.c2.arch">Modular Rust (Axum + Leptos WASM) &amp; PostgreSQL: one 4M master schema, business rules only on the server, cost-center RBAC, 3-layer UI tokens, and versioned SQL migrations.</p>
+                </div>
+                <div class="pf-case-point">
+                  <span class="pf-case-label" data-i18n="cases.decision">Key Decision</span>
+                  <p class="pf-case-text" data-i18n="cases.c2.decision">
+                    Clean real data on a local copy first, then push only the changed rows—conflict-checked against production, in one transaction, with an audit record per change—instead of editing production by hand.
                   </p>
                 </div>
                 <div class="pf-case-point pf-case-point-impact">
                   <span class="pf-case-label" data-i18n="cases.impact">Impact</span>
-                  <p class="pf-case-text" data-i18n="cases.c2.impact">
-                    Established one source of truth plant-wide, accelerated new module rollouts, and eliminated manual cross-shift re-entry.
-                  </p>
+                  <p class="pf-case-text" data-i18n="cases.c2.impact">Pilot running on real plant master data: 47 schema migrations, every release gated by API + browser tests; a full release rehearsal moved 2,882 changed rows with zero mismatches.</p>
                 </div>
               </div>
               <div class="pf-case-foot">
@@ -519,6 +526,7 @@
             <div class="pf-case-body">
               <div class="pf-case-meta">
                 <span class="pf-badge pf-badge-warn" data-i18n="cases.c3.tag">4M &amp; Inventory</span>
+                <span class="pf-badge pf-badge-warn" data-i18n="cases.status.proto">Prototype</span>
               </div>
               <h3 class="pf-case-title" data-i18n="cases.c3.title">4M Master Data &amp; Consumable Stock Control</h3>
               <div class="pf-case-points">
@@ -534,11 +542,15 @@
                     Plant &rarr; Division &rarr; Section hierarchy linked to Machines/Dies/Jigs, automated Short / Risk / Normal / Over status engine, and auditable movement logs.
                   </p>
                 </div>
+                <div class="pf-case-point">
+                  <span class="pf-case-label" data-i18n="cases.decision">Key Decision</span>
+                  <p class="pf-case-text" data-i18n="cases.c3.decision">
+                    Stock status (Short / Risk / Normal / Over) is computed once on the server from Min/Max thresholds, so every screen and report gives the same answer.
+                  </p>
+                </div>
                 <div class="pf-case-point pf-case-point-impact">
                   <span class="pf-case-label" data-i18n="cases.impact">Impact</span>
-                  <p class="pf-case-text" data-i18n="cases.c3.impact">
-                    Prevented unplanned consumable shortages, enforced clean 4M traceability, and streamlined monthly stock reconciliation.
-                  </p>
+                  <p class="pf-case-text" data-i18n="cases.c3.impact">Prototype: org → machine / die / jig traceability and threshold-based stock status, with every quantity change written to an audit log.</p>
                 </div>
               </div>
               <div class="pf-case-foot">
@@ -753,7 +765,7 @@
             <div class="pf-skill-bars">
               <div class="pf-skill-row">
                 <div class="pf-skill-row-top">
-                  <span class="pf-skill-name" data-i18n="skills.tech.s1">Rust (Axum, Leptos WASM, SQLx, Askama)</span>
+                  <span class="pf-skill-name" data-i18n="skills.tech.s1">Rust (Axum, Leptos WASM, SQLx)</span>
                   <span class="pf-skill-meta mono">Production</span>
                 </div>
                 <div class="pf-skill-track"><div class="pf-skill-fill pf-fill-info" style="--skill-pct: 91%;"></div></div>
