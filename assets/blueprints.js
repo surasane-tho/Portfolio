@@ -936,9 +936,10 @@
       '  padding: clamp(0.75rem, 2.5vw, 1.75rem);',
       '  background-color: var(--c-backdrop);',
       '  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);',
-      '  opacity: 0; transition: opacity var(--pop-dur, 0.18s) var(--ease-effects, ease);',
+      '  opacity: 0; pointer-events: none; transition: opacity var(--pop-dur, 0.18s) var(--ease-effects, ease);',
       '}',
-      '.sfbp-backdrop.is-open { opacity: 1; }',
+      '.sfbp-backdrop[hidden] { display: none !important; }',
+      '.sfbp-backdrop.is-open { opacity: 1; pointer-events: auto; }',
 
       '.sfbp-dialog {',
       '  position: relative; width: 100%; max-width: 72rem; max-height: 94vh;',
@@ -1608,10 +1609,15 @@
     document.removeEventListener('keydown', handleKeydown);
     document.body.style.overflow = '';
 
+    if (state.closeTimer) {
+      window.clearTimeout(state.closeTimer);
+      state.closeTimer = null;
+    }
     const backdrop = document.getElementById(MODAL_ID);
     if (backdrop) {
       backdrop.classList.remove('is-open');
-      window.setTimeout(function () {
+      state.closeTimer = window.setTimeout(function () {
+        state.closeTimer = null;
         if (!state.isOpen && backdrop) {
           backdrop.hidden = true;
         }
@@ -1643,6 +1649,10 @@
     renderModalContent();
 
     const backdrop = getOrCreateModal();
+    if (state.closeTimer) {
+      window.clearTimeout(state.closeTimer);
+      state.closeTimer = null;
+    }
     backdrop.hidden = false;
     state.isOpen = true;
     document.body.style.overflow = 'hidden';

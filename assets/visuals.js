@@ -692,6 +692,224 @@
     el.appendChild(wrap);
   }
 
+  function buildAiWorkflowSvg() {
+    return `
+<svg class="sf-vis-svg" width="100%" height="100%" viewBox="0 0 1080 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="AI-Assisted Engineering and Project Delivery 5-Stage Pipeline">
+  <defs>
+    <pattern id="sf-aiw-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--p-navy-700)" stroke-width="0.6" opacity="0.45"/>
+      <circle cx="0" cy="0" r="1" fill="var(--p-teal-400)" opacity="0.35"/>
+    </pattern>
+    <radialGradient id="sf-aiw-ambient" cx="50%" cy="48%" r="58%">
+      <stop offset="0%" stop-color="var(--p-teal-400)" stop-opacity="0.18"/>
+      <stop offset="52%" stop-color="var(--p-blue-450)" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="var(--p-navy-950)" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sf-aiw-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="sf-aiw-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="var(--p-amber-400)"/>
+    </marker>
+    <marker id="sf-aiw-arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="var(--p-blue-450)"/>
+    </marker>
+    <marker id="sf-aiw-arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="var(--p-mint-400)"/>
+    </marker>
+  </defs>
+
+  <!-- Dark Slate Neon Blueprint Canvas -->
+  <rect x="0" y="0" width="1080" height="260" rx="14" fill="var(--p-navy-950)"/>
+  <rect x="0" y="0" width="1080" height="260" rx="14" fill="url(#sf-aiw-grid)"/>
+  <rect x="0" y="0" width="1080" height="260" rx="14" fill="url(#sf-aiw-ambient)"/>
+  <rect x="0.75" y="0.75" width="1078.5" height="258.5" rx="13.5" fill="none" stroke="color-mix(in srgb, var(--p-teal-400) 40%, var(--p-navy-700))" stroke-width="1.2"/>
+
+  <!-- Top Technical Header Bar -->
+  <rect x="16" y="12" width="1048" height="28" rx="7" fill="var(--p-navy-900)" stroke="var(--p-navy-700)" stroke-width="1"/>
+  <circle class="sf-vis-pulse" cx="30" cy="26" r="4" fill="var(--p-ok-500)"/>
+  <text x="42" y="29.5" font-family="var(--font-mono)" font-size="9.5" font-weight="700" letter-spacing="0.4" fill="var(--p-navy-100)">AI-ASSISTED ENGINEERING &amp; PROJECT DELIVERY · 5-STAGE PIPELINE</text>
+  <text x="1050" y="29.5" text-anchor="end" font-family="var(--font-mono)" font-size="8.6" font-weight="600" letter-spacing="0.3" fill="var(--p-teal-300)">HUMAN-LED ARCHITECTURE · AUTOMATED GATES</text>
+
+  <!-- Animated Stage-to-Stage Data-Flow Arrows -->
+  <g>
+    <!-- 1 -> 2 -->
+    <path d="M 200 134 L 228 134" fill="none" stroke="var(--p-navy-700)" stroke-width="2.4" stroke-linecap="round"/>
+    <path class="sf-vis-flow" d="M 200 134 L 228 134" fill="none" stroke="var(--p-amber-400)" stroke-width="2" stroke-linecap="round" marker-end="url(#sf-aiw-arrow-amber)"/>
+    <!-- 2 -> 3 -->
+    <path d="M 416 134 L 444 134" fill="none" stroke="var(--p-navy-700)" stroke-width="2.4" stroke-linecap="round"/>
+    <path class="sf-vis-flow" d="M 416 134 L 444 134" fill="none" stroke="var(--p-blue-450)" stroke-width="2" stroke-linecap="round" marker-end="url(#sf-aiw-arrow-cyan)"/>
+    <!-- 3 -> 4 -->
+    <path d="M 632 134 L 660 134" fill="none" stroke="var(--p-navy-700)" stroke-width="2.4" stroke-linecap="round"/>
+    <path class="sf-vis-flow" d="M 632 134 L 660 134" fill="none" stroke="var(--p-mint-400)" stroke-width="2" stroke-linecap="round" marker-end="url(#sf-aiw-arrow-emerald)"/>
+    <!-- 4 -> 5 -->
+    <path d="M 848 134 L 876 134" fill="none" stroke="var(--p-navy-700)" stroke-width="2.4" stroke-linecap="round"/>
+    <path class="sf-vis-flow" d="M 848 134 L 876 134" fill="none" stroke="var(--p-amber-400)" stroke-width="2" stroke-linecap="round" marker-end="url(#sf-aiw-arrow-amber)"/>
+  </g>
+
+  <!-- STAGE 1: Engineer Architect (Amber) -->
+  <g transform="translate(16, 54)">
+    <rect x="0" y="0" width="184" height="160" rx="11" fill="var(--p-navy-900)" stroke="color-mix(in srgb, var(--p-amber-400) 62%, var(--p-navy-700))" stroke-width="1.35"/>
+    <rect x="14" y="0" width="54" height="2.6" rx="1.3" fill="var(--p-amber-400)"/>
+    <!-- Icon Badge -->
+    <rect x="12" y="14" width="30" height="30" rx="8" fill="color-mix(in srgb, var(--p-amber-400) 14%, var(--p-navy-950))" stroke="color-mix(in srgb, var(--p-amber-400) 48%, transparent)" stroke-width="1"/>
+    <g transform="translate(15, 17)" fill="none" stroke="var(--p-amber-400)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="7.5" r="3.2" fill="var(--p-amber-400)" fill-opacity="0.2"/>
+      <path d="M 5.5 19.5 C 5.5 15.8, 8.2 13.5, 12 13.5 C 15.8 13.5, 18.5 15.8, 18.5 19.5"/>
+      <path d="M 16.5 5 L 19.5 8 M 19.5 5 L 16.5 8" stroke-width="1.3"/>
+    </g>
+    <!-- Stage Pill -->
+    <rect x="114" y="18" width="58" height="18" rx="9" fill="color-mix(in srgb, var(--p-amber-400) 14%, var(--p-navy-950))" stroke="color-mix(in srgb, var(--p-amber-400) 45%, transparent)" stroke-width="0.9"/>
+    <text x="143" y="30" text-anchor="middle" font-family="var(--font-mono)" font-size="7.8" font-weight="700" fill="var(--p-amber-400)">STAGE 01</text>
+
+    <text x="12" y="64" font-family="var(--font-sans)" font-size="12.2" font-weight="800" fill="var(--p-navy-100)">Engineer Architect</text>
+    <text x="12" y="81" font-family="var(--font-mono)" font-size="8.6" font-weight="700" fill="var(--p-amber-400)">Domain &amp; 4M Design</text>
+    <line x1="12" y1="93" x2="172" y2="93" stroke="var(--p-navy-700)" stroke-width="0.9"/>
+
+    <rect x="12" y="103" width="160" height="20" rx="5" fill="var(--p-navy-950)" stroke="var(--p-navy-700)" stroke-width="0.9"/>
+    <circle cx="22" cy="113" r="2.5" fill="var(--p-amber-400)"/>
+    <text x="31" y="116.5" font-family="var(--font-mono)" font-size="8.2" font-weight="600" fill="var(--p-navy-200)">OEE · Cost Center</text>
+
+    <rect x="12" y="129" width="160" height="20" rx="5" fill="var(--p-navy-950)" stroke="var(--p-navy-700)" stroke-width="0.9"/>
+    <circle cx="22" cy="139" r="2.5" fill="var(--p-amber-400)"/>
+    <text x="31" y="142.5" font-family="var(--font-mono)" font-size="8.2" font-weight="600" fill="var(--p-navy-200)">4M Schema · Privacy</text>
+    <circle cx="184" cy="80" r="3" fill="var(--p-amber-400)"/>
+  </g>
+
+  <!-- STAGE 2: Standards First (Cyan) -->
+  <g transform="translate(232, 54)">
+    <rect x="0" y="0" width="184" height="160" rx="11" fill="var(--p-navy-900)" stroke="color-mix(in srgb, var(--p-blue-450) 62%, var(--p-navy-700))" stroke-width="1.35"/>
+    <rect x="14" y="0" width="54" height="2.6" rx="1.3" fill="var(--p-blue-450)"/>
+    <!-- Icon Badge -->
+    <rect x="12" y="14" width="30" height="30" rx="8" fill="color-mix(in srgb, var(--p-blue-450) 14%, var(--p-navy-950))" stroke="color-mix(in srgb, var(--p-blue-450) 48%, transparent)" stroke-width="1"/>
+    <g transform="translate(15, 17)" fill="none" stroke="var(--p-blue-450)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 12 3.2 L 19 6.2 L 19 11.8 C 19 16.2 15.9 19.4 12 20.8 C 8.1 19.4 5 16.2 5 11.8 L 5 6.2 Z" fill="var(--p-blue-450)" fill-opacity="0.18"/>
+      <path d="M 9 12 L 11.2 14.2 L 15.4 9.8"/>
+    </g>
+    <!-- Stage Pill -->
+    <rect x="114" y="18" width="58" height="18" rx="9" fill="color-mix(in srgb, var(--p-blue-450) 14%, var(--p-navy-950))" stroke="color-mix(in srgb, var(--p-blue-450) 45%, transparent)" stroke-width="0.9"/>
+    <text x="143" y="30" text-anchor="middle" font-family="var(--font-mono)" font-size="7.8" font-weight="700" fill="var(--p-blue-450)">STAGE 02</text>
+
+    <text x="12" y="64" font-family="var(--font-sans)" font-size="12.2" font-weight="800" fill="var(--p-navy-100)">Standards First</text>
+    <text x="12" y="81" font-family="var(--font-mono)" font-size="8.6" font-weight="700" fill="var(--p-blue-450)">Governance Rules</text>
+    <line x1="12" y1="93" x2="172" y2="93" stroke="var(--p-navy-700)" stroke-width="0.9"/>
+
+    <rect x="12" y="103" width="160" height="20" rx="5" fill="var(--p-navy-950)" stroke="var(--p-navy-700)" stroke-width="0.9"/>
+    <circle cx="22" cy="113" r="2.5" fill="var(--p-blue-450)"/>
+    <text x="31" y="116.5" font-family="var(--font-mono)" font-size="8.2" font-weight="600" fill="var(--p-navy-200)">UI Std · Arch Rules</text>
+
+    <rect x="12" y="129" width="160" height="20" rx="5" fill="var(--p-navy-950)" stroke="var(--p-navy-700)" stroke-width="0.9"/>
+    <circle cx="22" cy="139" r="2.5" fill="var(--p-blue-450)"/>
+    <text x="31" y="142.5" font-family="var(--font-mono)" font-size="8.2" font-weight="600" fill="var(--p-navy-200)">HANDOFF Lock</text>
+    <circle cx="0" cy="80" r="3" fill="var(--p-amber-400)"/>
+    <circle cx="184" cy="80" r="3" fill="var(--p-blue-450)"/>
+  </g>
+
+  <!-- STAGE 3: VS Code + Multi-AI (Emerald Hub — Highlighted) -->
+  <g transform="translate(448, 54)">
+    <rect x="-2" y="-2" width="188" height="164" rx="13" fill="none" stroke="var(--p-mint-400)" stroke-width="1.2" opacity="0.45" filter="url(#sf-aiw-glow)"/>
+    <rect x="0" y="0" width="184" height="160" rx="11" fill="var(--p-navy-850)" stroke="var(--p-mint-400)" stroke-width="1.6"/>
+    <rect x="14" y="0" width="62" height="2.8" rx="1.4" fill="var(--p-mint-400)"/>
+    <!-- Icon Badge -->
+    <rect x="12" y="14" width="30" height="30" rx="8" fill="color-mix(in srgb, var(--p-mint-400) 16%, var(--p-navy-950))" stroke="color-mix(in srgb, var(--p-mint-400) 55%, transparent)" stroke-width="1"/>
+    <g transform="translate(15, 17)" fill="none" stroke="var(--p-mint-400)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="2.8" fill="var(--p-mint-400)" fill-opacity="0.28"/>
+      <circle cx="5.5" cy="6.5" r="2"/>
+      <circle cx="18.5" cy="6.5" r="2"/>
+      <circle cx="5.5" cy="17.5" r="2"/>
+      <circle cx="18.5" cy="17.5" r="2"/>
+      <path d="M 7.2 7.8 L 10 10.2 M 16.8 7.8 L 14 10.2 M 7.2 16.2 L 10 13.8 M 16.8 16.2 L 14 13.8"/>
+    </g>
+    <!-- Stage Pill -->
+    <rect x="114" y="18" width="58" height="18" rx="9" fill="color-mix(in srgb, var(--p-mint-400) 18%, var(--p-navy-950))" stroke="color-mix(in srgb, var(--p-mint-400) 55%, transparent)" stroke-width="0.9"/>
+    <text x="143" y="30" text-anchor="middle" font-family="var(--font-mono)" font-size="7.8" font-weight="700" fill="var(--p-mint-300)">STAGE 03</text>
+
+    <text x="12" y="64" font-family="var(--font-sans)" font-size="12.2" font-weight="800" fill="var(--p-navy-100)">VS Code + Multi-AI</text>
+    <text x="12" y="81" font-family="var(--font-mono)" font-size="8.4" font-weight="700" fill="var(--p-mint-400)">Parallel Agents + Plugins</text>
+    <line x1="12" y1="93" x2="172" y2="93" stroke="color-mix(in srgb, var(--p-mint-400) 35%, var(--p-navy-700))" stroke-width="0.9"/>
+
+    <rect x="12" y="103" width="160" height="20" rx="5" fill="var(--p-navy-950)" stroke="color-mix(in srgb, var(--p-mint-400) 35%, var(--p-navy-700))" stroke-width="0.9"/>
+    <circle class="sf-vis-pulse" cx="22" cy="113" r="2.5" fill="var(--p-ok-500)"/>
+    <text x="31" y="116.5" font-family="var(--font-mono)" font-size="8.2" font-weight="600" fill="var(--p-navy-100)">Drive · GitHub · PG</text>
+
+    <rect x="12" y="129" width="160" height="20" rx="5" fill="var(--p-navy-950)" stroke="color-mix(in srgb, var(--p-mint-400) 35%, var(--p-navy-700))" stroke-width="0.9"/>
+    <circle cx="22" cy="139" r="2.5" fill="var(--p-mint-400)"/>
+    <text x="31" y="142.5" font-family="var(--font-mono)" font-size="8.2" font-weight="600" fill="var(--p-navy-100)">Cloudflare · MCP Tools</text>
+    <circle cx="0" cy="80" r="3" fill="var(--p-blue-450)"/>
+    <circle cx="184" cy="80" r="3" fill="var(--p-mint-400)"/>
+  </g>
+
+  <!-- STAGE 4: Quality Gates (Amber) -->
+  <g transform="translate(664, 54)">
+    <rect x="0" y="0" width="184" height="160" rx="11" fill="var(--p-navy-900)" stroke="color-mix(in srgb, var(--p-amber-400) 62%, var(--p-navy-700))" stroke-width="1.35"/>
+    <rect x="14" y="0" width="54" height="2.6" rx="1.3" fill="var(--p-amber-400)"/>
+    <!-- Icon Badge -->
+    <rect x="12" y="14" width="30" height="30" rx="8" fill="color-mix(in srgb, var(--p-amber-400) 14%, var(--p-navy-950))" stroke="color-mix(in srgb, var(--p-amber-400) 48%, transparent)" stroke-width="1"/>
+    <g transform="translate(15, 17)" fill="none" stroke="var(--p-amber-400)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.5" y="4" width="17" height="16" rx="2.5" fill="var(--p-amber-400)" fill-opacity="0.14"/>
+      <path d="M 7.5 12 L 10.5 15 L 16.5 9"/>
+    </g>
+    <!-- Stage Pill -->
+    <rect x="114" y="18" width="58" height="18" rx="9" fill="color-mix(in srgb, var(--p-amber-400) 14%, var(--p-navy-950))" stroke="color-mix(in srgb, var(--p-amber-400) 45%, transparent)" stroke-width="0.9"/>
+    <text x="143" y="30" text-anchor="middle" font-family="var(--font-mono)" font-size="7.8" font-weight="700" fill="var(--p-amber-400)">STAGE 04</text>
+
+    <text x="12" y="64" font-family="var(--font-sans)" font-size="12.2" font-weight="800" fill="var(--p-navy-100)">Quality Gates</text>
+    <text x="12" y="81" font-family="var(--font-mono)" font-size="8.6" font-weight="700" fill="var(--p-amber-400)">Automated Checks</text>
+    <line x1="12" y1="93" x2="172" y2="93" stroke="var(--p-navy-700)" stroke-width="0.9"/>
+
+    <rect x="12" y="103" width="160" height="20" rx="5" fill="var(--p-navy-950)" stroke="var(--p-navy-700)" stroke-width="0.9"/>
+    <circle cx="22" cy="113" r="2.5" fill="var(--p-amber-400)"/>
+    <text x="31" y="116.5" font-family="var(--font-mono)" font-size="8.2" font-weight="600" fill="var(--p-navy-200)">check-arch · Stylelint</text>
+
+    <rect x="12" y="129" width="160" height="20" rx="5" fill="var(--p-navy-950)" stroke="var(--p-navy-700)" stroke-width="0.9"/>
+    <circle cx="22" cy="139" r="2.5" fill="var(--p-ok-500)"/>
+    <text x="31" y="142.5" font-family="var(--font-mono)" font-size="8.2" font-weight="600" fill="var(--p-navy-200)">Unit Tests · E2E</text>
+    <circle cx="0" cy="80" r="3" fill="var(--p-mint-400)"/>
+    <circle cx="184" cy="80" r="3" fill="var(--p-amber-400)"/>
+  </g>
+
+  <!-- STAGE 5: Production Ship (Emerald) -->
+  <g transform="translate(880, 54)">
+    <rect x="0" y="0" width="184" height="160" rx="11" fill="var(--p-navy-900)" stroke="color-mix(in srgb, var(--p-teal-400) 68%, var(--p-navy-700))" stroke-width="1.35"/>
+    <rect x="14" y="0" width="54" height="2.6" rx="1.3" fill="var(--p-teal-300)"/>
+    <!-- Icon Badge -->
+    <rect x="12" y="14" width="30" height="30" rx="8" fill="color-mix(in srgb, var(--p-teal-400) 16%, var(--p-navy-950))" stroke="color-mix(in srgb, var(--p-teal-400) 50%, transparent)" stroke-width="1"/>
+    <g transform="translate(15, 17)" fill="none" stroke="var(--p-teal-300)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 12 3.5 C 15.8 5.2, 17.8 9.2, 17.5 14 L 12 18.5 L 6.5 14 C 6.2 9.2, 8.2 5.2, 12 3.5 Z" fill="var(--p-teal-400)" fill-opacity="0.18"/>
+      <circle cx="12" cy="10.2" r="1.8" fill="var(--p-ok-500)" stroke="none"/>
+      <path d="M 9.2 19.5 L 12 21 L 14.8 19.5"/>
+    </g>
+    <!-- Stage Pill -->
+    <rect x="114" y="18" width="58" height="18" rx="9" fill="color-mix(in srgb, var(--p-teal-400) 16%, var(--p-navy-950))" stroke="color-mix(in srgb, var(--p-teal-400) 48%, transparent)" stroke-width="0.9"/>
+    <text x="143" y="30" text-anchor="middle" font-family="var(--font-mono)" font-size="7.8" font-weight="700" fill="var(--p-teal-300)">STAGE 05</text>
+
+    <text x="12" y="64" font-family="var(--font-sans)" font-size="12.2" font-weight="800" fill="var(--p-navy-100)">Production Ship</text>
+    <text x="12" y="81" font-family="var(--font-mono)" font-size="8.6" font-weight="700" fill="var(--p-teal-300)">Rapid Delivery</text>
+    <line x1="12" y1="93" x2="172" y2="93" stroke="var(--p-navy-700)" stroke-width="0.9"/>
+
+    <rect x="12" y="103" width="160" height="20" rx="5" fill="var(--p-navy-950)" stroke="var(--p-navy-700)" stroke-width="0.9"/>
+    <circle cx="22" cy="113" r="2.5" fill="var(--p-ok-500)"/>
+    <text x="31" y="116.5" font-family="var(--font-mono)" font-size="8.2" font-weight="600" fill="var(--p-navy-200)">On-Prem IIoT</text>
+
+    <rect x="12" y="129" width="160" height="20" rx="5" fill="var(--p-navy-950)" stroke="var(--p-navy-700)" stroke-width="0.9"/>
+    <circle cx="22" cy="139" r="2.5" fill="var(--p-teal-300)"/>
+    <text x="31" y="142.5" font-family="var(--font-mono)" font-size="8.2" font-weight="600" fill="var(--p-navy-200)">Cloud Web Apps</text>
+    <circle cx="0" cy="80" r="3" fill="var(--p-amber-400)"/>
+  </g>
+
+  <!-- Bottom Governance & Status Strip -->
+  <rect x="16" y="224" width="1048" height="24" rx="6" fill="var(--p-navy-900)" stroke="var(--p-navy-700)" stroke-width="0.9"/>
+  <circle cx="30" cy="236" r="3" fill="var(--p-amber-400)"/>
+  <text x="39" y="239" font-family="var(--font-mono)" font-size="8" font-weight="600" fill="var(--p-navy-400)">DOMAIN &amp; QA</text>
+  <circle cx="122" cy="236" r="3" fill="var(--p-blue-450)"/>
+  <text x="131" y="239" font-family="var(--font-mono)" font-size="8" font-weight="600" fill="var(--p-navy-400)">GOVERNANCE</text>
+  <circle cx="216" cy="236" r="3" fill="var(--p-mint-400)"/>
+  <text x="225" y="239" font-family="var(--font-mono)" font-size="8" font-weight="600" fill="var(--p-navy-400)">AI ORCHESTRATION &amp; SHIP</text>
+  <text x="1050" y="239" text-anchor="end" font-family="var(--font-mono)" font-size="8" font-weight="600" fill="var(--p-navy-400)">CONTINUOUS FEEDBACK LOOP · ZERO-HEX TOKENS · 100% VERIFIED</text>
+</svg>`;
+  }
+
   window.renderVisuals = function renderVisuals() {
     injectVisualStyles();
 
@@ -718,6 +936,11 @@
     const case4El = document.getElementById('case-img-4');
     if (case4El) {
       case4El.innerHTML = buildCaseEnergySvg();
+    }
+
+    const aiWorkflowEl = document.getElementById('ai-workflow-visual');
+    if (aiWorkflowEl) {
+      aiWorkflowEl.innerHTML = buildAiWorkflowSvg();
     }
   };
 })();
