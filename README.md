@@ -6,7 +6,7 @@ Bridging Automotive Stamping/Assembly Engineering (10+ years) with Full-Stack Sm
 > **พอร์ตโฟลิโอวิศวกรรมการผลิตและระบบโรงงานอัจฉริยะ (Smart Factory)**  
 > ผสานประสบการณ์วิศวกรรมปั๊มขึ้นรูปและประกอบชิ้นส่วนยานยนต์มากกว่า 10 ปี เข้ากับการพัฒนาระบบ Smart Factory ครบวงจร ทั้งระบบ OEE แบบเรียลไทม์, ฐานข้อมูลกลาง 4M และมาตรฐาน UI สำหรับโรงงาน
 
-🔗 **Live Demo / ชมตัวอย่างใช้งานจริง:** [https://surasane-tho.github.io/portfolio/](https://surasane-tho.github.io/portfolio/)
+🔗 **Live Demo / ชมตัวอย่างใช้งานจริง (Cloudflare Workers):** [https://surasane-portfolio.smart-factory-portfolio.workers.dev](https://surasane-portfolio.smart-factory-portfolio.workers.dev)
 
 ---
 
