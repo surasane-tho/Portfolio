@@ -741,7 +741,7 @@
       '.sfbp-backdrop.is-open { opacity: 1; }',
 
       '.sfbp-dialog {',
-      '  position: relative; width: 100%; max-width: 64rem; max-height: 92vh;',
+      '  position: relative; width: 100%; max-width: 72rem; max-height: 94vh;',
       '  display: flex; flex-direction: column;',
       '  background-color: var(--c-panel); color: var(--c-fg);',
       '  border: 1px solid var(--c-line-strong);',
@@ -810,10 +810,11 @@
       '}',
       '.sfbp-switch-btn:focus-visible { outline: none; box-shadow: var(--focus-ring-shadow); }',
 
-      '.sfbp-body { overflow-y: auto; padding: 1.05rem 1.35rem 1.25rem; display: flex; flex-direction: column; gap: 0.95rem; }',
+      '.sfbp-body { overflow-y: auto; padding: 0.95rem 1.35rem 1.2rem; display: flex; flex-direction: column; gap: 0.85rem; flex: 1 1 auto; min-height: 0; }',
+      '.sfbp-body > * { flex: 0 0 auto; }',
 
       '.sfbp-canvas-wrap {',
-      '  position: relative; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;',
+      '  position: relative; width: 100%; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;',
       '  border-radius: var(--r-3, 0.85rem);',
       '  background-color: var(--p-navy-950);',
       '  border: 1px solid color-mix(in srgb, var(--p-teal-400) 35%, var(--p-navy-700));',
