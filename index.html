@@ -309,11 +309,61 @@
             </div>
           </article>
 
-          <!-- Case 2: Multi-Department Smart Factory Core -->
-          <article class="pf-case-card case-card" data-project="core-platform" data-reveal style="--reveal-delay: 90ms">
+          <!-- Case 2: Smart Energy Monitoring — MDB to MQTT Dashboard -->
+          <article class="pf-case-card case-card" data-project="smart-energy" data-reveal style="--reveal-delay: 80ms">
+            <div class="pf-case-cover">
+              <div id="case-img-4" class="pf-case-art" aria-hidden="true"></div>
+              <span class="pf-case-cover-tag mono">CASE 02</span>
+            </div>
+            <div class="pf-case-body">
+              <div class="pf-case-meta">
+                <span class="pf-badge pf-badge-ok" data-i18n="cases.c4.tag">IIoT &middot; Wireless MQTT</span>
+              </div>
+              <h3 class="pf-case-title" data-i18n="cases.c4.title">Smart Energy Monitoring &mdash; MDB to MQTT Dashboard</h3>
+              <div class="pf-case-points">
+                <div class="pf-case-point">
+                  <span class="pf-case-label" data-i18n="cases.problem">Problem</span>
+                  <p class="pf-case-text" data-i18n="cases.c4.problem">
+                    The Main Distribution Board (MDB) sits too high and far from the server room to pull Industrial LAN cable, leaving plant power demand unmonitored in real time.
+                  </p>
+                </div>
+                <div class="pf-case-point">
+                  <span class="pf-case-label" data-i18n="cases.arch">Architecture</span>
+                  <p class="pf-case-text" data-i18n="cases.c4.arch">
+                    Applied from 15-day IIoT training: CT Clamp + Power Meter &rarr; RS-485 (Modbus RTU) &rarr; PLC &rarr; HF2211A Wi-Fi Gateway (MQTT) &rarr; Node-RED &harr; SQL &rarr; Dashboard 2.0 (http://10.x.x.x:1880/dashboard).
+                  </p>
+                </div>
+                <div class="pf-case-point pf-case-point-impact">
+                  <span class="pf-case-label" data-i18n="cases.impact">Impact</span>
+                  <p class="pf-case-text" data-i18n="cases.c4.impact">
+                    Bypassed costly high-elevation LAN cabling via plant Wi-Fi MQTT, delivering live kW/kWh visibility, peak-demand tracking, and historical SQL energy logs.
+                  </p>
+                </div>
+              </div>
+              <div class="pf-case-foot">
+                <span class="pf-chip mono">CT + Power Meter</span>
+                <span class="pf-chip mono">RS-485 / PLC</span>
+                <span class="pf-chip mono">HF2211A Wi-Fi</span>
+                <span class="pf-chip mono">MQTT &middot; Node-RED</span>
+                <span class="pf-chip mono">SQL &middot; Dashboard 2.0</span>
+              </div>
+              <div class="pf-case-cta-wrap">
+                <button type="button" class="pf-btn pf-btn-primary pf-case-cta" data-open-blueprint="smart-energy">
+                  <span data-i18n="cases.viewBlueprint">View Architecture &amp; Hardware</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 3: Multi-Department Smart Factory Core -->
+          <article class="pf-case-card case-card" data-project="core-platform" data-reveal style="--reveal-delay: 140ms">
             <div class="pf-case-cover">
               <div id="case-img-1" class="pf-case-art" aria-hidden="true"></div>
-              <span class="pf-case-cover-tag mono">CASE 02</span>
+              <span class="pf-case-cover-tag mono">CASE 03</span>
             </div>
             <div class="pf-case-body">
               <div class="pf-case-meta">
@@ -358,11 +408,11 @@
             </div>
           </article>
 
-          <!-- Case 3: 4M Master Data & Consumable Stock Control -->
-          <article class="pf-case-card case-card" data-project="consumable-control" data-reveal style="--reveal-delay: 180ms">
+          <!-- Case 4: 4M Master Data & Consumable Stock Control -->
+          <article class="pf-case-card case-card" data-project="consumable-control" data-reveal style="--reveal-delay: 200ms">
             <div class="pf-case-cover">
               <div id="case-img-3" class="pf-case-art" aria-hidden="true"></div>
-              <span class="pf-case-cover-tag mono">CASE 03</span>
+              <span class="pf-case-cover-tag mono">CASE 04</span>
             </div>
             <div class="pf-case-body">
               <div class="pf-case-meta">

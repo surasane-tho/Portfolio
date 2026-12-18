@@ -1039,8 +1039,8 @@ button, input, select { font-family: inherit; font-size: inherit; color: inherit
   border-radius: var(--r-3);
 }
 
-/* === VISUAL CASE STUDIES GRID (3 CARDS WITH 16:9 COVER ARTWORK) === */
-.pf-cases-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 2.2vw, 1.75rem); }
+/* === VISUAL CASE STUDIES GRID (4 CARDS IN 2x2 GRID WITH 16:9 COVER ARTWORK) === */
+.pf-cases-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.35rem, 2.4vw, 1.85rem); }
 .pf-case-card {
   display: flex;
   flex-direction: column;
@@ -1365,7 +1365,6 @@ button, input, select { font-family: inherit; font-size: inherit; color: inherit
    -------------------------------------------------------------------------- */
 @media (max-width: 1080px) {
   .pf-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
-  .pf-cases-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pf-career-layout { grid-template-columns: minmax(0, 1fr); }
   .pf-bento-wide,
   .pf-bento-narrow { grid-column: span 6; }
@@ -1377,8 +1376,11 @@ button, input, select { font-family: inherit; font-size: inherit; color: inherit
   .pf-menu-btn { display: inline-flex; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 859px) {
   .pf-cases-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 760px) {
   .pf-bento-wide,
   .pf-bento-narrow { grid-column: span 12; }
   .pf-window-chrome { grid-template-columns: auto minmax(0, 1fr); }

@@ -503,6 +503,153 @@
 </svg>`;
   }
 
+  function buildCaseEnergySvg() {
+    return `
+<svg class="sf-vis-svg" width="100%" height="100%" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Smart Energy Monitoring IIoT Wireless MQTT Architecture Visual">
+  <defs>
+    <radialGradient id="sf-c4-glow" cx="74%" cy="32%" r="58%">
+      <stop offset="0%" stop-color="var(--c-warn)" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="var(--c-brand)" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="var(--c-bg)" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sf-c4-area" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="var(--c-brand)" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="var(--c-brand)" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sf-c4-wave" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="var(--c-warn)"/>
+      <stop offset="50%" stop-color="var(--c-brand)"/>
+      <stop offset="100%" stop-color="var(--c-info)"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="640" height="360" fill="var(--c-panel-2)"/>
+  <rect x="0" y="0" width="640" height="360" fill="url(#sf-c4-glow)"/>
+
+  <!-- Main Frame -->
+  <g transform="translate(22, 18)">
+    <rect width="596" height="324" rx="12" fill="var(--c-panel)" stroke="var(--c-line-strong)" stroke-width="1.2"/>
+
+    <!-- Top Status Bar -->
+    <rect x="14" y="14" width="568" height="34" rx="8" fill="var(--c-panel-2)" stroke="var(--c-line)" stroke-width="1"/>
+    <circle class="sf-vis-pulse" cx="30" cy="31" r="4.5" fill="var(--c-ok)"/>
+    <text x="42" y="34.5" font-family="var(--font-mono)" font-size="10.5" font-weight="800" fill="var(--c-fg)">MDB-01 • SMART ENERGY IIoT</text>
+    <rect x="266" y="21" width="118" height="20" rx="10" fill="var(--c-ok-bg)" stroke="var(--c-ok-border)" stroke-width="0.9"/>
+    <text x="325" y="34" text-anchor="middle" font-family="var(--font-mono)" font-size="8.8" font-weight="700" fill="var(--c-ok)">WI-FI MQTT • LIVE</text>
+    <text x="568" y="34.5" text-anchor="end" font-family="var(--font-mono)" font-size="9" font-weight="600" fill="var(--c-muted)">10.x.x.x:1880/dashboard</text>
+
+    <!-- Left Card: MDB Cabinet + CT Clamp + Power Meter -->
+    <g transform="translate(14, 60)">
+      <rect width="176" height="194" rx="10" fill="var(--c-panel-2)" stroke="var(--c-line)" stroke-width="1"/>
+      <text x="12" y="20" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="var(--c-muted)" letter-spacing="0.5">MDB PANEL + METER</text>
+
+      <!-- 3-Phase Busbar Lines & CT Clamps -->
+      <line x1="24" y1="34" x2="24" y2="112" stroke="var(--c-warn)" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="42" y1="34" x2="42" y2="112" stroke="var(--c-brand)" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="60" y1="34" x2="60" y2="112" stroke="var(--c-info)" stroke-width="2.4" stroke-linecap="round"/>
+      <!-- CT Clamp Rings -->
+      <rect x="18" y="54" width="12" height="16" rx="3" fill="var(--c-panel)" stroke="var(--c-warn)" stroke-width="1.4"/>
+      <rect x="36" y="54" width="12" height="16" rx="3" fill="var(--c-panel)" stroke="var(--c-brand)" stroke-width="1.4"/>
+      <rect x="54" y="54" width="12" height="16" rx="3" fill="var(--c-panel)" stroke="var(--c-info)" stroke-width="1.4"/>
+      <text x="42" y="126" text-anchor="middle" font-family="var(--font-mono)" font-size="7.8" font-weight="700" fill="var(--c-muted)">L1 · L2 · L3 CT</text>
+
+      <!-- Digital Power Meter Faceplate -->
+      <rect x="82" y="34" width="82" height="84" rx="7" fill="var(--c-panel)" stroke="var(--c-warn-border)" stroke-width="1.2"/>
+      <rect x="90" y="42" width="66" height="32" rx="4" fill="var(--c-pick)" stroke="var(--c-line)" stroke-width="0.9"/>
+      <text x="123" y="57" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="800" fill="var(--c-brand)">248.6</text>
+      <text x="123" y="69" text-anchor="middle" font-family="var(--font-mono)" font-size="7.5" font-weight="700" fill="var(--c-muted)">kW LIVE</text>
+      <text x="90" y="88" font-family="var(--font-mono)" font-size="7.5" fill="var(--c-muted)">V: 398V</text>
+      <text x="90" y="100" font-family="var(--font-mono)" font-size="7.5" fill="var(--c-muted)">PF: 0.96</text>
+      <circle class="sf-vis-pulse" cx="148" cy="96" r="3" fill="var(--c-ok)"/>
+
+      <!-- Field PLC + RS-485 strip -->
+      <rect x="12" y="140" width="152" height="42" rx="7" fill="var(--c-panel)" stroke="var(--c-line-strong)" stroke-width="1"/>
+      <rect x="20" y="149" width="44" height="24" rx="4" fill="var(--c-warn-bg)" stroke="var(--c-warn-border)" stroke-width="0.9"/>
+      <text x="42" y="164" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="800" fill="var(--c-warn)">PLC</text>
+      <text x="72" y="158" font-family="var(--font-sans)" font-size="9" font-weight="700" fill="var(--c-fg)">RS-485 Master</text>
+      <text x="72" y="171" font-family="var(--font-mono)" font-size="7.8" fill="var(--c-muted)">Modbus RTU → LAN</text>
+    </g>
+
+    <!-- Center Bridge: HF2211A Wireless Wi-Fi MQTT Wave -->
+    <g transform="translate(200, 60)">
+      <rect width="102" height="194" rx="10" fill="var(--c-panel-2)" stroke="var(--c-line)" stroke-width="1"/>
+      <text x="51" y="20" text-anchor="middle" font-family="var(--font-mono)" font-size="8.2" font-weight="700" fill="var(--c-muted)">WIRELESS BRIDGE</text>
+
+      <!-- Animated Wireless Arcs -->
+      <path d="M 27 80 C 39 66, 63 66, 75 80" fill="none" stroke="var(--c-brand)" stroke-width="2" stroke-linecap="round" stroke-opacity="0.45"/>
+      <path d="M 35 90 C 43 80, 59 80, 67 90" fill="none" stroke="var(--c-brand)" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.75"/>
+      <path d="M 43 99 C 47 94, 55 94, 59 99" fill="none" stroke="var(--c-ok)" stroke-width="2.4" stroke-linecap="round"/>
+      <circle class="sf-vis-pulse" cx="51" cy="108" r="4" fill="var(--c-ok)"/>
+
+      <!-- Gateway Hardware Box -->
+      <rect x="14" y="122" width="74" height="32" rx="6" fill="var(--c-panel)" stroke="var(--c-brand)" stroke-width="1.3"/>
+      <text x="51" y="137" text-anchor="middle" font-family="var(--font-mono)" font-size="8.8" font-weight="800" fill="var(--c-fg)">HF2211A</text>
+      <text x="51" y="148" text-anchor="middle" font-family="var(--font-mono)" font-size="7.4" font-weight="700" fill="var(--c-brand)">WI-FI MQTT</text>
+
+      <!-- Horizontal Flow Signal -->
+      <line x1="-10" y1="160" x2="14" y2="160" stroke="var(--c-warn)" stroke-width="2"/>
+      <line class="sf-vis-flow" x1="-10" y1="160" x2="14" y2="160" stroke="var(--c-warn)" stroke-width="2"/>
+      <line x1="88" y1="138" x2="112" y2="138" stroke="url(#sf-c4-wave)" stroke-width="2"/>
+      <line class="sf-vis-flow" x1="88" y1="138" x2="112" y2="138" stroke="var(--c-brand)" stroke-width="2"/>
+
+      <rect x="14" y="164" width="74" height="18" rx="9" fill="var(--c-info-bg)" stroke="var(--c-info-border)" stroke-width="0.8"/>
+      <text x="51" y="176" text-anchor="middle" font-family="var(--font-mono)" font-size="7.4" font-weight="700" fill="var(--c-info)">ZERO LAN PULL</text>
+    </g>
+
+    <!-- Right Card: Live kW Trendline + Peak Demand -->
+    <g transform="translate(312, 60)">
+      <rect width="270" height="194" rx="10" fill="var(--c-panel-2)" stroke="var(--c-line)" stroke-width="1"/>
+      <text x="14" y="21" font-family="var(--font-sans)" font-size="10.5" font-weight="700" fill="var(--c-fg)">Live Plant Load Trend (kW)</text>
+      <rect x="190" y="9" width="68" height="18" rx="9" fill="var(--c-pick)" stroke="var(--c-ok-border)" stroke-width="0.8"/>
+      <text x="224" y="21" text-anchor="middle" font-family="var(--font-mono)" font-size="8.2" font-weight="700" fill="var(--c-brand)">NODE-RED</text>
+
+      <!-- Chart Grid & Peak Demand Limit -->
+      <line x1="14" y1="54" x2="256" y2="54" stroke="var(--c-warn)" stroke-width="1" stroke-dasharray="4 3"/>
+      <text x="254" y="49" text-anchor="end" font-family="var(--font-mono)" font-size="7.6" font-weight="700" fill="var(--c-warn)">PEAK LIMIT 300 kW</text>
+      <line x1="14" y1="92" x2="256" y2="92" stroke="var(--c-line)" stroke-width="0.8"/>
+      <line x1="14" y1="130" x2="256" y2="130" stroke="var(--c-line)" stroke-width="0.8"/>
+
+      <!-- Trend Area & Line -->
+      <path d="M 14 134 L 44 122 L 74 114 L 104 118 L 134 94 L 164 82 L 194 88 L 224 72 L 254 66 L 254 152 L 14 152 Z" fill="url(#sf-c4-area)"/>
+      <path d="M 14 134 L 44 122 L 74 114 L 104 118 L 134 94 L 164 82 L 194 88 L 224 72 L 254 66" fill="none" stroke="var(--c-brand)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="254" cy="66" r="4" fill="var(--c-brand)"/>
+      <circle class="sf-vis-pulse" cx="254" cy="66" r="8" fill="var(--c-brand)" fill-opacity="0.22"/>
+
+      <!-- X-Axis Shift Hours -->
+      <g font-family="var(--font-mono)" font-size="7.8" fill="var(--c-muted)">
+        <text x="14" y="168">08:00</text>
+        <text x="74" y="168">10:00</text>
+        <text x="134" y="168">12:00</text>
+        <text x="194" y="168">14:00</text>
+        <text x="256" y="168" text-anchor="end">NOW</text>
+      </g>
+      <text x="14" y="184" font-family="var(--font-mono)" font-size="7.8" font-weight="700" fill="var(--c-info)">SQL LOGGED · DASHBOARD 2.0</text>
+    </g>
+
+    <!-- Bottom Telemetry Strip -->
+    <g transform="translate(14, 266)">
+      <rect width="568" height="44" rx="8" fill="var(--c-panel-2)" stroke="var(--c-line)" stroke-width="1"/>
+
+      <text x="14" y="17" font-family="var(--font-mono)" font-size="8" font-weight="700" fill="var(--c-muted)">ACTIVE POWER</text>
+      <text x="14" y="34" font-family="var(--font-mono)" font-size="12" font-weight="800" fill="var(--c-brand)">248.6 kW</text>
+
+      <line x1="142" y1="9" x2="142" y2="35" stroke="var(--c-line)" stroke-width="1"/>
+      <text x="156" y="17" font-family="var(--font-mono)" font-size="8" font-weight="700" fill="var(--c-muted)">SHIFT ENERGY</text>
+      <text x="156" y="34" font-family="var(--font-mono)" font-size="12" font-weight="800" fill="var(--c-fg)">1,942 kWh</text>
+
+      <line x1="294" y1="9" x2="294" y2="35" stroke="var(--c-line)" stroke-width="1"/>
+      <text x="308" y="17" font-family="var(--font-mono)" font-size="8" font-weight="700" fill="var(--c-muted)">POWER FACTOR</text>
+      <text x="308" y="34" font-family="var(--font-mono)" font-size="12" font-weight="800" fill="var(--c-ok)">0.96 PF</text>
+
+      <line x1="428" y1="9" x2="428" y2="35" stroke="var(--c-line)" stroke-width="1"/>
+      <text x="442" y="17" font-family="var(--font-mono)" font-size="8" font-weight="700" fill="var(--c-muted)">MQTT UPLINK</text>
+      <text x="442" y="34" font-family="var(--font-mono)" font-size="12" font-weight="800" fill="var(--c-info)">99.8% OK</text>
+    </g>
+  </g>
+</svg>`;
+  }
+
   function renderWarehouseCase(el) {
     el.innerHTML = '';
     const wrap = document.createElement('div');
@@ -566,6 +713,11 @@
     const case3El = document.getElementById('case-img-3');
     if (case3El) {
       renderWarehouseCase(case3El);
+    }
+
+    const case4El = document.getElementById('case-img-4');
+    if (case4El) {
+      case4El.innerHTML = buildCaseEnergySvg();
     }
   };
 })();

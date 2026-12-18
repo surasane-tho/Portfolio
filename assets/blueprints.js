@@ -39,7 +39,7 @@
   };
 
   /* ------------------------------------------------------------------------
-     3 COMPLETE ANONYMIZED PROJECT BLUEPRINTS
+     4 COMPLETE ANONYMIZED PROJECT BLUEPRINTS
      ------------------------------------------------------------------------ */
   const BLUEPRINTS = {
     'assembly-oee': {
@@ -264,10 +264,206 @@
       ]
     },
 
+    'smart-energy': {
+      id: 'smart-energy',
+      code: 'BP-02',
+      shortLabel: { en: '02 · Smart Energy', th: '02 · ระบบพลังงานอัจฉริยะ' },
+      title: {
+        en: 'Smart Energy Monitoring — IIoT Wireless MQTT',
+        th: 'ระบบ Smart Energy Monitoring ไร้สายผ่าน MQTT (IIoT)'
+      },
+      subtitle: {
+        en: 'Non-invasive MDB power metering bridged over Plant Wi-Fi MQTT to solve elevated/remote panel cabling constraints.',
+        th: 'วัดพลังงานจากตู้ MDB แบบไร้การตัดต่อไฟ ส่งผ่านเกตเวย์ Wi-Fi MQTT แก้ปัญหาตู้ไฟอยู่สูงและไกลเกินเดินสาย LAN'
+      },
+      contextBadge: {
+        en: 'Applied from 15-Day IIoT Intensive Training (Bang Phra, 2026)',
+        th: 'ต่อยอดจากการอบรมหลักสูตร IIoT 15 วัน (บางพระ)'
+      },
+      stack: [
+        'CT Clamp (MDB)',
+        'Power Meter',
+        'RS-485 / Modbus RTU',
+        'PLC',
+        'HF2211A Wi-Fi',
+        'MQTT',
+        'Node-RED',
+        'SQL',
+        'Dashboard 2.0'
+      ],
+      defaultNode: 'hf2211a-gw',
+      zones: [
+        { x: 16, y: 52, w: 248, h: 332, tone: 'amber', label: { en: '01 · MDB & FIELD OT', th: '01 · ตู้ไฟ MDB และหน้างาน OT' } },
+        { x: 310, y: 52, w: 280, h: 332, tone: 'emerald', label: { en: '02 · WIRELESS BRIDGE & SERVER', th: '02 · เชื่อมไร้สายและเซิร์ฟเวอร์' } },
+        { x: 636, y: 52, w: 268, h: 332, tone: 'cyan', label: { en: '03 · STORAGE & INTRANET', th: '03 · ฐานข้อมูลและแดชบอร์ด' } }
+      ],
+      edges: [
+        {
+          d: 'M 140 192 L 140 252',
+          tone: 'amber',
+          pill: { x: 140, y: 222, w: 126, text: 'RS-485 · MODBUS' }
+        },
+        {
+          d: 'M 250 309 L 287 309 L 287 139 L 322 139',
+          tone: 'amber',
+          pill: { x: 287, y: 224, w: 86, text: 'ETH LAN' }
+        },
+        {
+          d: 'M 450 192 L 450 252',
+          tone: 'emerald',
+          pill: { x: 450, y: 222, w: 124, text: 'WI-FI · MQTT' }
+        },
+        {
+          d: 'M 576 309 L 648 309',
+          tone: 'emerald',
+          pill: { x: 613, y: 286, w: 70, text: 'SQL WRITE' }
+        },
+        {
+          d: 'M 770 254 L 770 194',
+          tone: 'cyan',
+          pill: { x: 770, y: 224, w: 118, text: 'SQL QUERY / WS' }
+        }
+      ],
+      nodes: [
+        {
+          id: 'mdb-meter',
+          x: 30, y: 86, w: 220, h: 106,
+          tone: 'amber',
+          icon: 'meter',
+          layer: { en: 'MDB Panel · Sensing', th: 'ตู้ไฟ MDB · ตรวจวัดพลังงาน' },
+          title: { en: 'CT Clamp & Power Meter', th: 'CT Clamp & Power Meter' },
+          sub: { en: 'kW · kWh · V · A · Power Factor', th: 'วัดค่า kW · kWh · V · A · PF' },
+          tag: 'MDB FEEDERS',
+          hardware: {
+            en: 'Split-core CT Clamps on Main Distribution Board (MDB) feeders paired with a 3-phase digital Power Meter.',
+            th: 'CT Clamp แบบคล้องสายบนตู้จ่ายไฟหลัก (MDB) เชื่อมต่อ Power Meter ดิจิทัล 3 เฟสโดยไม่ต้องดับไฟไลน์ผลิต'
+          },
+          protocol: {
+            en: 'Non-invasive CT current sensing → RS-485 (Modbus RTU) holding registers for live kW, kWh, Voltage, Current, and PF.',
+            th: 'วัดกระแสแบบไม่ตัดต่อสาย → ส่งออกค่า kW, kWh, แรงดัน, กระแส และ Power Factor ผ่าน RS-485 (Modbus RTU)'
+          },
+          role: {
+            en: 'Captures continuous real-time plant electrical load and power quality metrics directly at the main MDB feeders.',
+            th: 'ตรวจวัดโหลดไฟฟ้าและคุณภาพกำลังไฟฟ้าแบบเรียลไทม์ต่อเนื่องโดยตรงจากตู้จ่ายไฟหลักของโรงงาน'
+          }
+        },
+        {
+          id: 'field-plc',
+          x: 30, y: 254, w: 220, h: 110,
+          tone: 'amber',
+          icon: 'plc-line',
+          layer: { en: 'Field Controller · OT', th: 'คอนโทรลเลอร์หน้างาน · OT' },
+          title: { en: 'PLC (RS-485 Master)', th: 'PLC (RS-485 Master)' },
+          sub: { en: 'Modbus RTU Register Polling', th: 'อ่านค่ารีจิสเตอร์ผ่าน Modbus RTU' },
+          tag: 'RS-485 MASTER',
+          hardware: {
+            en: 'Field-side industrial PLC with RS-485 serial interface and Ethernet LAN port installed near the MDB enclosure.',
+            th: 'PLC อุตสาหกรรมหน้างานพร้อมพอร์ต RS-485 และ Ethernet LAN ติดตั้งใกล้ตู้ไฟ MDB'
+          },
+          protocol: {
+            en: 'Polls Power Meter energy registers reliably via RS-485 (Modbus RTU); links to gateway via Ethernet LAN.',
+            th: 'ทำหน้าที่เป็น RS-485 Master ดึงค่าพลังงานจาก Power Meter ผ่าน Modbus RTU แล้วส่งต่อทางสาย Ethernet LAN'
+          },
+          role: {
+            en: 'Guarantees deterministic polling, CRC error handling, and clean register buffering before wireless uplink.',
+            th: 'ควบคุมรอบการอ่านค่าให้เสถียร ตรวจสอบความถูกต้องของข้อมูลและพักค่าพลังงานก่อนส่งขึ้นเครือข่ายไร้สาย'
+          }
+        },
+        {
+          id: 'hf2211a-gw',
+          x: 324, y: 86, w: 252, h: 106,
+          tone: 'emerald',
+          icon: 'wifi-gw',
+          layer: { en: 'Wireless Bridge · IIoT', th: 'เกตเวย์ไร้สาย · IIoT' },
+          title: { en: 'HF2211A Wi-Fi Gateway', th: 'HF2211A Wi-Fi Gateway' },
+          sub: { en: 'Ethernet LAN → Plant Wi-Fi MQTT', th: 'รับ LAN จาก PLC ส่ง MQTT ผ่าน Wi-Fi' },
+          tag: 'ZERO LAN PULL',
+          hardware: {
+            en: 'Industrial HF2211A Ethernet-to-Wi-Fi gateway inside the MDB cabinet bridging PLC LAN onto Plant Wi-Fi.',
+            th: 'เกตเวย์อุตสาหกรรม HF2211A ในตู้หน้างาน เชื่อมต่อ PLC ผ่านสาย LAN สั้นแล้วส่งขึ้น Plant Wi-Fi'
+          },
+          protocol: {
+            en: 'Ethernet LAN input from PLC → lightweight MQTT publish over Plant Wi-Fi to the on-premise broker.',
+            th: 'รับข้อมูลผ่าน Ethernet LAN จาก PLC → ส่งออกด้วยโปรโตคอล MQTT ผ่าน Plant Wi-Fi ไปยังเซิร์ฟเวอร์โรงงาน'
+          },
+          role: {
+            en: 'Solves the real factory constraint where the MDB panel is too high/far to pull LAN cable to the server room—cutting installation cost and downtime.',
+            th: 'แก้โจทย์หน้างานจริงที่ตู้ MDB อยู่สูงและไกลเกินกว่าจะเดินสาย LAN กลับห้องเซิร์ฟเวอร์ ช่วยลดต้นทุนและเวลาติดตั้ง'
+          }
+        },
+        {
+          id: 'nodered-mqtt',
+          x: 324, y: 254, w: 252, h: 110,
+          tone: 'emerald',
+          icon: 'nodered',
+          layer: { en: 'Broker & Ingestion · Server', th: 'รับส่งข้อมูล · เซิร์ฟเวอร์โรงงาน' },
+          title: { en: 'Node-RED (MQTT → SQL)', th: 'Node-RED (MQTT → SQL)' },
+          sub: { en: 'Subscribe Topics · Validate · Write', th: 'รับ MQTT · ตรวจสอบ · บันทึก SQL' },
+          tag: 'ON-PREM SERVER',
+          hardware: {
+            en: 'On-Premise Factory Server hosting local MQTT Broker and Node-RED ingestion flows with zero cloud dependency.',
+            th: 'เซิร์ฟเวอร์ภายในโรงงาน (On-Premise) ที่รัน MQTT Broker และ Node-RED Flow โดยไม่ต้องพึ่งพาคลาวด์ภายนอก'
+          },
+          protocol: {
+            en: 'Subscribes to Plant MQTT energy topics → validates payload ranges → executes parameterized SQL writes.',
+            th: 'Subscribe หัวข้อ MQTT พลังงาน → ตรวจสอบความถูกต้องของข้อมูล → บันทึกเข้าฐานข้อมูล SQL อัตโนมัติ'
+          },
+          role: {
+            en: 'Decouples field wireless bursts from database storage, filters noise, and computes shift kWh intervals cleanly.',
+            th: 'รับข้อมูลจากฝั่งไร้สายอย่างยืดหยุ่น กรองค่าผิดปกติ และคำนวณหน่วยพลังงานรายกะก่อนบันทึกลงฐานข้อมูล'
+          }
+        },
+        {
+          id: 'energy-sql',
+          x: 650, y: 254, w: 240, h: 110,
+          tone: 'cyan',
+          icon: 'database',
+          layer: { en: 'Storage · Relational DB', th: 'จัดเก็บข้อมูล · ฐานข้อมูล' },
+          title: { en: 'SQL Database', th: 'ฐานข้อมูล SQL' },
+          sub: { en: 'kW/kWh · Peak Demand · Shift Logs', th: 'เก็บ kW/kWh · Peak Demand · รายกะ' },
+          tag: 'HISTORICAL LOGS',
+          hardware: {
+            en: 'Relational SQL Database on the Factory On-Premise Server with indexed timestamp & feeder energy tables.',
+            th: 'ฐานข้อมูลเชิงสัมพันธ์ SQL บนเซิร์ฟเวอร์โรงงาน จัดทำดัชนีตามเวลาและตู้จ่ายไฟเพื่อสืบค้นย้อนหลังได้เร็ว'
+          },
+          protocol: {
+            en: 'Local TCP SQL ingestion from Node-RED and aggregated SELECT queries for dashboard trendlines & reports.',
+            th: 'รับการบันทึกจาก Node-RED ผ่าน TCP ภายในเครื่อง และรองรับคิวรีสรุปกราฟแนวโน้มและรายงานประจำกะ'
+          },
+          role: {
+            en: 'Stores historical power consumption (kW/kWh), peak demand windows, and shift energy logs for cost & efficiency analysis.',
+            th: 'เก็บประวัติการใช้ไฟฟ้า (kW/kWh) ค่า Peak Demand และบันทึกพลังงานรายกะสำหรับวิเคราะห์ต้นทุนและลดการใช้ไฟ'
+          }
+        },
+        {
+          id: 'energy-dash',
+          x: 650, y: 86, w: 240, h: 106,
+          tone: 'cyan',
+          icon: 'dashboard',
+          layer: { en: 'Intranet Visualization · UI', th: 'แดชบอร์ดภายในโรงงาน · UI' },
+          title: { en: 'Node-RED Dashboard 2.0', th: 'Node-RED Dashboard 2.0' },
+          sub: { en: '10.x.x.x:1880/dashboard', th: '10.x.x.x:1880/dashboard' },
+          tag: 'INTRANET WEB',
+          hardware: {
+            en: 'Browser-based Node-RED Dashboard 2.0 served on the internal plant network with zero client software install.',
+            th: 'แดชบอร์ดเว็บ Node-RED Dashboard 2.0 บนเครือข่ายภายในโรงงาน เปิดดูได้ทันทีผ่านเบราว์เซอร์ทุกเครื่อง'
+          },
+          protocol: {
+            en: 'HTTP / WebSocket over Plant Intranet (`http://10.x.x.x:1880/dashboard`) combining live load & SQL history.',
+            th: 'HTTP / WebSocket ผ่านเครือข่ายภายใน (`http://10.x.x.x:1880/dashboard`) แสดงทั้งค่าสดและประวัติย้อนหลัง'
+          },
+          role: {
+            en: 'Gives engineers and management live visibility into plant kW load, daily kWh usage, peak demand, and Power Factor.',
+            th: 'ช่วยให้วิศวกรและผู้บริหารติดตามโหลดไฟฟ้า kW รายวัน kWh ค่า Peak Demand และ Power Factor ได้ทันที'
+          }
+        }
+      ]
+    },
+
     'core-platform': {
       id: 'core-platform',
-      code: 'BP-02',
-      shortLabel: { en: '02 · Smart Factory Core', th: '02 · แพลตฟอร์มกลางโรงงาน' },
+      code: 'BP-03',
+      shortLabel: { en: '03 · Smart Factory Core', th: '03 · แพลตฟอร์มกลางโรงงาน' },
       title: {
         en: 'Multi-Department Smart Factory Core',
         th: 'แพลตฟอร์ม Smart Factory กลางเชื่อมหลายแผนก'
@@ -466,8 +662,8 @@
 
     'consumable-control': {
       id: 'consumable-control',
-      code: 'BP-03',
-      shortLabel: { en: '03 · Consumable Control', th: '03 · ควบคุมวัสดุสิ้นเปลือง' },
+      code: 'BP-04',
+      shortLabel: { en: '04 · Consumable Control', th: '04 · ควบคุมวัสดุสิ้นเปลือง' },
       title: {
         en: 'Smart Consumable Inventory Control',
         th: 'ระบบควบคุมสต็อกวัสดุสิ้นเปลืองอัจฉริยะ'
@@ -668,6 +864,10 @@
     'assembly-oee': 'assembly-oee',
     oee: 'assembly-oee',
     'real-time-oee': 'assembly-oee',
+    'smart-energy': 'smart-energy',
+    energy: 'smart-energy',
+    'energy-monitoring': 'smart-energy',
+    'smart-energy-monitoring': 'smart-energy',
     'core-platform': 'core-platform',
     core: 'core-platform',
     'smart-factory-core': 'core-platform',
@@ -676,7 +876,7 @@
     inventory: 'consumable-control'
   };
 
-  const BLUEPRINT_ORDER = ['assembly-oee', 'core-platform', 'consumable-control'];
+  const BLUEPRINT_ORDER = ['assembly-oee', 'smart-energy', 'core-platform', 'consumable-control'];
 
   /* ------------------------------------------------------------------------
      STATE & UTILITIES
@@ -1011,6 +1211,20 @@
           '<circle cx="9" cy="7" r="2.2" fill="var(--p-navy-900)" stroke="' + stroke + '" stroke-width="1.6"/>' +
           '<circle cx="15.5" cy="12" r="2.2" fill="var(--p-navy-900)" stroke="' + stroke + '" stroke-width="1.6"/>' +
           '<circle cx="10.5" cy="17" r="2.2" fill="var(--p-navy-900)" stroke="' + stroke + '" stroke-width="1.6"/>'
+        );
+      case 'meter':
+        return (
+          '<rect x="3.5" y="3.5" width="17" height="17" rx="2.5" fill="none" stroke="' + stroke + '" stroke-width="1.5"/>' +
+          '<rect x="6.5" y="6.2" width="11" height="4.8" rx="1" fill="' + stroke + '" opacity="0.22" stroke="' + stroke + '" stroke-width="1.1"/>' +
+          '<path d="M 12.8 12.5 L 9.8 16.2 L 12.2 16.2 L 11.2 19 L 14.4 15.2 L 12 15.2 Z" fill="' + stroke + '"/>'
+        );
+      case 'wifi-gw':
+        return (
+          '<path d="M 6.2 9.8 C 9.4 6.8, 14.6 6.8, 17.8 9.8" fill="none" stroke="' + stroke + '" stroke-width="1.5" stroke-linecap="round"/>' +
+          '<path d="M 8.8 12.2 C 10.6 10.6, 13.4 10.6, 15.2 12.2" fill="none" stroke="' + stroke + '" stroke-width="1.5" stroke-linecap="round"/>' +
+          '<rect x="4" y="14.5" width="16" height="5.5" rx="1.8" fill="' + stroke + '" opacity="0.18" stroke="' + stroke + '" stroke-width="1.5"/>' +
+          '<circle cx="8" cy="17.25" r="1.1" fill="var(--p-ok-500)"/>' +
+          '<line x1="11.5" y1="17.25" x2="17" y2="17.25" stroke="' + stroke + '" stroke-width="1.4" stroke-linecap="round"/>'
         );
       case 'engine':
       default:

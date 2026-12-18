@@ -63,6 +63,12 @@
       'cases.c1.arch': 'Applied from 15-day IIoT training: Assembly Line PLC → Mitsubishi FX5U over Industrial LAN → Node-RED (SLMP) ↔ MySQL → Dashboard 2.0 (http://10.x.x.x:1880/dashboard).',
       'cases.c1.impact': 'Zero change to line safety PLC logic, instant OEE visibility across shop-floor TVs & supervisor tablets, and SQL-backed downtime Pareto analytics.',
 
+      'cases.c4.tag': 'IIoT · Wireless MQTT',
+      'cases.c4.title': 'Smart Energy Monitoring — MDB to MQTT Dashboard',
+      'cases.c4.problem': 'The Main Distribution Board (MDB) sits too high and far from the server room to pull Industrial LAN cable, leaving plant power demand unmonitored in real time.',
+      'cases.c4.arch': 'Applied from 15-day IIoT training: CT Clamp + Power Meter → RS-485 (Modbus RTU) → PLC → HF2211A Wi-Fi Gateway (MQTT) → Node-RED ↔ SQL → Dashboard 2.0 (http://10.x.x.x:1880/dashboard).',
+      'cases.c4.impact': 'Bypassed costly high-elevation LAN cabling via plant Wi-Fi MQTT, delivering live kW/kWh visibility, peak-demand tracking, and historical SQL energy logs.',
+
       'cases.c2.tag': 'Core Platform',
       'cases.c2.title': 'Multi-Department Smart Factory Core',
       'cases.c2.problem': 'Disconnected spreadsheets across Production, Maintenance, Quality, and Store caused duplicate master data and conflicting KPI formulas.',
@@ -169,6 +175,12 @@
       'cases.c1.problem': 'การจดบันทึกบนกระดาษในสายการประกอบโรงงานยานยนต์ Tier-1 ทำให้มองไม่เห็นการหยุดย่อย (Micro-stop) และสาเหตุเครื่องจักรหยุดจนกว่าจะจบกะ',
       'cases.c1.arch': 'ต่อยอดจากการอบรม IIoT 15 วัน: PLC สายการประกอบ → Mitsubishi FX5U ผ่าน Industrial LAN → Node-RED (SLMP) ↔ MySQL → Dashboard 2.0 (http://10.x.x.x:1880/dashboard)',
       'cases.c1.impact': 'ไม่กระทบโลจิกความปลอดภัยของ PLC หน้างาน แสดงค่า OEE สดบนทีวีโรงงานและแท็บเล็ตหัวหน้างาน พร้อมฐานข้อมูล SQL วิเคราะห์ Pareto ย้อนหลัง',
+
+      'cases.c4.tag': 'IIoT · Wireless MQTT',
+      'cases.c4.title': 'ระบบติดตามพลังงานอัจฉริยะ — MDB สู่ MQTT Dashboard',
+      'cases.c4.problem': 'ตู้ไฟหลัก (MDB) อยู่สูงและไกลจากห้องเซิร์ฟเวอร์จนเดินสาย LAN อุตสาหกรรมไม่ได้ ทำให้ไม่สามารถติดตามการใช้ไฟฟ้าและ Peak Demand แบบเรียลไทม์',
+      'cases.c4.arch': 'ต่อยอดจากการอบรม IIoT 15 วัน: CT Clamp + Power Meter → RS-485 (Modbus RTU) → PLC → HF2211A Wi-Fi (MQTT) → Node-RED ↔ SQL → Dashboard 2.0 (http://10.x.x.x:1880/dashboard)',
+      'cases.c4.impact': 'แก้ข้อจำกัดการเดินสาย LAN ที่สูงและระยะไกลด้วย Wi-Fi MQTT เห็นค่า kW/kWh สด ควบคุม Peak Demand และเก็บประวัติพลังงานใน SQL ได้ทันที',
 
       'cases.c2.tag': 'แพลตฟอร์มกลาง',
       'cases.c2.title': 'แพลตฟอร์ม Smart Factory กลางเชื่อมหลายแผนก',
