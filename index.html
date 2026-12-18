@@ -260,86 +260,106 @@
         </div>
 
         <div class="pf-cases-grid">
-          <!-- Case 1 -->
-          <article class="pf-case-card" data-reveal style="--reveal-delay: 0ms">
+          <!-- Case 1: Assembly Line OEE — Real-Time IIoT -->
+          <article class="pf-case-card case-card" data-project="assembly-oee" data-reveal style="--reveal-delay: 0ms">
             <div class="pf-case-cover">
-              <div id="case-img-1" class="pf-case-art" aria-hidden="true"></div>
+              <div id="case-img-2" class="pf-case-art" aria-hidden="true"></div>
               <span class="pf-case-cover-tag mono">CASE 01</span>
             </div>
             <div class="pf-case-body">
               <div class="pf-case-meta">
-                <span class="pf-badge pf-badge-info" data-i18n="cases.c1.tag">Core Platform</span>
+                <span class="pf-badge pf-badge-ok" data-i18n="cases.c1.tag">IIoT &middot; Real-Time OEE</span>
               </div>
-              <h3 class="pf-case-title" data-i18n="cases.c1.title">Multi-Department Smart Factory Core Platform</h3>
+              <h3 class="pf-case-title" data-i18n="cases.c1.title">Assembly Line OEE &mdash; Real-Time IIoT</h3>
               <div class="pf-case-points">
                 <div class="pf-case-point">
                   <span class="pf-case-label" data-i18n="cases.problem">Problem</span>
                   <p class="pf-case-text" data-i18n="cases.c1.problem">
-                    Disconnected spreadsheets across Production, Maintenance, Quality, and Store caused duplicate master data and conflicting KPI formulas.
+                    Manual shift sheets on a Tier-1 Automotive Plant assembly line hid micro-stoppages, cycle-time drift, and downtime causes until end-of-shift reviews.
                   </p>
                 </div>
                 <div class="pf-case-point">
                   <span class="pf-case-label" data-i18n="cases.arch">Architecture</span>
                   <p class="pf-case-text" data-i18n="cases.c1.arch">
-                    Modular Rust &amp; PostgreSQL platform with a single 4M schema, server-first business rules, Cost-Center RBAC, and shared 3-layer UI tokens.
+                    Applied from 15-day IIoT training: Assembly Line PLC &rarr; Mitsubishi FX5U over Industrial LAN &rarr; Node-RED (SLMP) &harr; MySQL &rarr; Dashboard 2.0 (http://10.x.x.x:1880/dashboard).
                   </p>
                 </div>
                 <div class="pf-case-point pf-case-point-impact">
                   <span class="pf-case-label" data-i18n="cases.impact">Impact</span>
                   <p class="pf-case-text" data-i18n="cases.c1.impact">
+                    Zero change to line safety PLC logic, instant OEE visibility across shop-floor TVs &amp; supervisor tablets, and SQL-backed downtime Pareto analytics.
+                  </p>
+                </div>
+              </div>
+              <div class="pf-case-foot">
+                <span class="pf-chip mono">Mitsubishi FX5U</span>
+                <span class="pf-chip mono">Node-RED</span>
+                <span class="pf-chip mono">MySQL</span>
+                <span class="pf-chip mono">Dashboard 2.0</span>
+              </div>
+              <div class="pf-case-cta-wrap">
+                <button type="button" class="pf-btn pf-btn-primary pf-case-cta" data-open-blueprint="assembly-oee">
+                  <span data-i18n="cases.viewBlueprint">View Architecture &amp; Hardware</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 2: Multi-Department Smart Factory Core -->
+          <article class="pf-case-card case-card" data-project="core-platform" data-reveal style="--reveal-delay: 90ms">
+            <div class="pf-case-cover">
+              <div id="case-img-1" class="pf-case-art" aria-hidden="true"></div>
+              <span class="pf-case-cover-tag mono">CASE 02</span>
+            </div>
+            <div class="pf-case-body">
+              <div class="pf-case-meta">
+                <span class="pf-badge pf-badge-info" data-i18n="cases.c2.tag">Core Platform</span>
+              </div>
+              <h3 class="pf-case-title" data-i18n="cases.c2.title">Multi-Department Smart Factory Core</h3>
+              <div class="pf-case-points">
+                <div class="pf-case-point">
+                  <span class="pf-case-label" data-i18n="cases.problem">Problem</span>
+                  <p class="pf-case-text" data-i18n="cases.c2.problem">
+                    Disconnected spreadsheets across Production, Maintenance, Quality, and Store caused duplicate master data and conflicting KPI formulas.
+                  </p>
+                </div>
+                <div class="pf-case-point">
+                  <span class="pf-case-label" data-i18n="cases.arch">Architecture</span>
+                  <p class="pf-case-text" data-i18n="cases.c2.arch">
+                    Modular Rust (Axum) + WASM &amp; PostgreSQL platform with a single 4M Master Data schema, server-first business rules, Cost-Center RBAC, and 3-layer UI tokens.
+                  </p>
+                </div>
+                <div class="pf-case-point pf-case-point-impact">
+                  <span class="pf-case-label" data-i18n="cases.impact">Impact</span>
+                  <p class="pf-case-text" data-i18n="cases.c2.impact">
                     Established one source of truth plant-wide, accelerated new module rollouts, and eliminated manual cross-shift re-entry.
                   </p>
                 </div>
               </div>
               <div class="pf-case-foot">
                 <span class="pf-chip mono">Rust / Axum</span>
+                <span class="pf-chip mono">WASM</span>
                 <span class="pf-chip mono">PostgreSQL</span>
-                <span class="pf-chip mono">RBAC</span>
+                <span class="pf-chip mono">4M Master</span>
+              </div>
+              <div class="pf-case-cta-wrap">
+                <button type="button" class="pf-btn pf-btn-ghost pf-case-cta" data-open-blueprint="core-platform">
+                  <span data-i18n="cases.viewBlueprint">View Architecture &amp; Hardware</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </button>
               </div>
             </div>
           </article>
 
-          <!-- Case 2 -->
-          <article class="pf-case-card" data-reveal style="--reveal-delay: 90ms">
-            <div class="pf-case-cover">
-              <div id="case-img-2" class="pf-case-art" aria-hidden="true"></div>
-              <span class="pf-case-cover-tag mono">CASE 02</span>
-            </div>
-            <div class="pf-case-body">
-              <div class="pf-case-meta">
-                <span class="pf-badge pf-badge-ok" data-i18n="cases.c2.tag">OEE &amp; Telemetry</span>
-              </div>
-              <h3 class="pf-case-title" data-i18n="cases.c2.title">Real-Time OEE &amp; Breakdown Analytics</h3>
-              <div class="pf-case-points">
-                <div class="pf-case-point">
-                  <span class="pf-case-label" data-i18n="cases.problem">Problem</span>
-                  <p class="pf-case-text" data-i18n="cases.c2.problem">
-                    Paper tally sheets hid micro-stoppages, die changeover overruns, and recurring press faults until end-of-shift reviews.
-                  </p>
-                </div>
-                <div class="pf-case-point">
-                  <span class="pf-case-label" data-i18n="cases.arch">Architecture</span>
-                  <p class="pf-case-text" data-i18n="cases.c2.arch">
-                    Edge PLC signal capture driving a live state engine (RUN / SETUP / BREAKDOWN), real-time A×P×Q math, and 100vh Factory HMI Andon screens.
-                  </p>
-                </div>
-                <div class="pf-case-point pf-case-point-impact">
-                  <span class="pf-case-label" data-i18n="cases.impact">Impact</span>
-                  <p class="pf-case-text" data-i18n="cases.c2.impact">
-                    Delivered instant shop-floor bottleneck visibility, faster maintenance dispatch, and accurate Pareto logs for SMED &amp; TPM teams.
-                  </p>
-                </div>
-              </div>
-              <div class="pf-case-foot">
-                <span class="pf-chip mono">PLC / Edge</span>
-                <span class="pf-chip mono">Factory HMI</span>
-                <span class="pf-chip mono">OEE Engine</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Case 3 -->
-          <article class="pf-case-card" data-reveal style="--reveal-delay: 180ms">
+          <!-- Case 3: 4M Master Data & Consumable Stock Control -->
+          <article class="pf-case-card case-card" data-project="consumable-control" data-reveal style="--reveal-delay: 180ms">
             <div class="pf-case-cover">
               <div id="case-img-3" class="pf-case-art" aria-hidden="true"></div>
               <span class="pf-case-cover-tag mono">CASE 03</span>
@@ -348,7 +368,7 @@
               <div class="pf-case-meta">
                 <span class="pf-badge pf-badge-warn" data-i18n="cases.c3.tag">4M &amp; Inventory</span>
               </div>
-              <h3 class="pf-case-title" data-i18n="cases.c3.title">4M Master Data &amp; Consumable Inventory Control</h3>
+              <h3 class="pf-case-title" data-i18n="cases.c3.title">4M Master Data &amp; Consumable Stock Control</h3>
               <div class="pf-case-points">
                 <div class="pf-case-point">
                   <span class="pf-case-label" data-i18n="cases.problem">Problem</span>
@@ -359,7 +379,7 @@
                 <div class="pf-case-point">
                   <span class="pf-case-label" data-i18n="cases.arch">Architecture</span>
                   <p class="pf-case-text" data-i18n="cases.c3.arch">
-                    Plant &rarr; Division &rarr; Section hierarchy linked to Machines/Dies/Jigs, automated Min/Max status alerts, and auditable movement logs.
+                    Plant &rarr; Division &rarr; Section hierarchy linked to Machines/Dies/Jigs, automated Short / Risk / Normal / Over status engine, and auditable movement logs.
                   </p>
                 </div>
                 <div class="pf-case-point pf-case-point-impact">
@@ -371,8 +391,17 @@
               </div>
               <div class="pf-case-foot">
                 <span class="pf-chip mono">4M Master</span>
-                <span class="pf-chip mono">Min / Max</span>
+                <span class="pf-chip mono">Short / Risk / Normal / Over</span>
                 <span class="pf-chip mono">Audit Logs</span>
+              </div>
+              <div class="pf-case-cta-wrap">
+                <button type="button" class="pf-btn pf-btn-ghost pf-case-cta" data-open-blueprint="consumable-control">
+                  <span data-i18n="cases.viewBlueprint">View Architecture &amp; Hardware</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </button>
               </div>
             </div>
           </article>
@@ -654,6 +683,7 @@
   <script src="assets/visuals.js"></script>
   <script src="assets/demo-oee.js"></script>
   <script src="assets/demo-master.js"></script>
+  <script src="assets/blueprints.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

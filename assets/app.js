@@ -55,23 +55,24 @@
       'cases.problem': 'Problem',
       'cases.arch': 'Architecture',
       'cases.impact': 'Impact',
+      'cases.viewBlueprint': 'View Architecture & Hardware',
 
-      'cases.c1.tag': 'Core Platform',
-      'cases.c1.title': 'Multi-Department Smart Factory Core Platform',
-      'cases.c1.problem': 'Disconnected spreadsheets across Production, Maintenance, Quality, and Store caused duplicate master data and conflicting KPI formulas.',
-      'cases.c1.arch': 'Modular Rust & PostgreSQL platform with a single 4M schema, server-first business rules, Cost-Center RBAC, and shared 3-layer UI tokens.',
-      'cases.c1.impact': 'Established one source of truth plant-wide, accelerated new module rollouts, and eliminated manual cross-shift re-entry.',
+      'cases.c1.tag': 'IIoT · Real-Time OEE',
+      'cases.c1.title': 'Assembly Line OEE — Real-Time IIoT',
+      'cases.c1.problem': 'Manual shift sheets on a Tier-1 Automotive Plant assembly line hid micro-stoppages, cycle-time drift, and downtime causes until end-of-shift reviews.',
+      'cases.c1.arch': 'Applied from 15-day IIoT training: Assembly Line PLC → Mitsubishi FX5U over Industrial LAN → Node-RED (SLMP) ↔ MySQL → Dashboard 2.0 (http://10.x.x.x:1880/dashboard).',
+      'cases.c1.impact': 'Zero change to line safety PLC logic, instant OEE visibility across shop-floor TVs & supervisor tablets, and SQL-backed downtime Pareto analytics.',
 
-      'cases.c2.tag': 'OEE & Telemetry',
-      'cases.c2.title': 'Real-Time OEE & Breakdown Analytics',
-      'cases.c2.problem': 'Paper tally sheets hid micro-stoppages, die changeover overruns, and recurring press faults until end-of-shift reviews.',
-      'cases.c2.arch': 'Edge PLC signal capture driving a live state engine (RUN / SETUP / BREAKDOWN), real-time A×P×Q math, and 100vh Factory HMI Andon screens.',
-      'cases.c2.impact': 'Delivered instant shop-floor bottleneck visibility, faster maintenance dispatch, and accurate Pareto logs for SMED & TPM teams.',
+      'cases.c2.tag': 'Core Platform',
+      'cases.c2.title': 'Multi-Department Smart Factory Core',
+      'cases.c2.problem': 'Disconnected spreadsheets across Production, Maintenance, Quality, and Store caused duplicate master data and conflicting KPI formulas.',
+      'cases.c2.arch': 'Modular Rust (Axum) + WASM & PostgreSQL platform with a single 4M Master Data schema, server-first business rules, Cost-Center RBAC, and 3-layer UI tokens.',
+      'cases.c2.impact': 'Established one source of truth plant-wide, accelerated new module rollouts, and eliminated manual cross-shift re-entry.',
 
       'cases.c3.tag': '4M & Inventory',
-      'cases.c3.title': '4M Master Data & Consumable Inventory Control',
+      'cases.c3.title': '4M Master Data & Consumable Stock Control',
       'cases.c3.problem': 'Unlinked machine/die registries and informal consumable tracking triggered line-side stockouts and excess safety stock.',
-      'cases.c3.arch': 'Plant → Division → Section hierarchy linked to Machines/Dies/Jigs, automated Min/Max status alerts, and auditable movement logs.',
+      'cases.c3.arch': 'Plant → Division → Section hierarchy linked to Machines/Dies/Jigs, automated Short / Risk / Normal / Over status engine, and auditable movement logs.',
       'cases.c3.impact': 'Prevented unplanned consumable shortages, enforced clean 4M traceability, and streamlined monthly stock reconciliation.',
 
       'timeline.kicker': 'Career Progression',
@@ -161,23 +162,24 @@
       'cases.problem': 'ปัญหาหน้างาน',
       'cases.arch': 'สถาปัตยกรรมระบบ',
       'cases.impact': 'ผลลัพธ์ที่ได้',
+      'cases.viewBlueprint': 'ดูโครงสร้างระบบ & อุปกรณ์',
 
-      'cases.c1.tag': 'แพลตฟอร์มกลาง',
-      'cases.c1.title': 'แพลตฟอร์ม Smart Factory กลางเชื่อมหลายแผนก',
-      'cases.c1.problem': 'ไฟล์สเปรดชีตแยกกันระหว่างแผนกผลิต ซ่อมบำรุง คุณภาพ และคลัง ทำให้ข้อมูลหลักซ้ำซ้อนและสูตรคำนวณ KPI ไม่ตรงกัน',
-      'cases.c1.arch': 'แพลตฟอร์ม Rust & PostgreSQL แบบโมดูลาร์บนสกีมา 4M ชุดเดียว รวมกฎธุรกิจที่เซิร์ฟเวอร์ คุมสิทธิ์ตาม Cost Center และใช้ UI Token 3 ชั้นร่วมกัน',
-      'cases.c1.impact': 'เกิดแหล่งข้อมูลจริงเพียงหนึ่งเดียวทั้งโรงงาน ขยายโมดูลใหม่ได้เร็วขึ้น และลดภาระการกรอกข้อมูลซ้ำซ้อนข้ามกะ',
+      'cases.c1.tag': 'IIoT · OEE เรียลไทม์',
+      'cases.c1.title': 'ระบบ OEE สายการประกอบแบบเรียลไทม์ (IIoT)',
+      'cases.c1.problem': 'การจดบันทึกบนกระดาษในสายการประกอบโรงงานยานยนต์ Tier-1 ทำให้มองไม่เห็นการหยุดย่อย (Micro-stop) และสาเหตุเครื่องจักรหยุดจนกว่าจะจบกะ',
+      'cases.c1.arch': 'ต่อยอดจากการอบรม IIoT 15 วัน: PLC สายการประกอบ → Mitsubishi FX5U ผ่าน Industrial LAN → Node-RED (SLMP) ↔ MySQL → Dashboard 2.0 (http://10.x.x.x:1880/dashboard)',
+      'cases.c1.impact': 'ไม่กระทบโลจิกความปลอดภัยของ PLC หน้างาน แสดงค่า OEE สดบนทีวีโรงงานและแท็บเล็ตหัวหน้างาน พร้อมฐานข้อมูล SQL วิเคราะห์ Pareto ย้อนหลัง',
 
-      'cases.c2.tag': 'OEE & เทเลเมทรี',
-      'cases.c2.title': 'ระบบวิเคราะห์ OEE และเครื่องจักรเสียแบบเรียลไทม์',
-      'cases.c2.problem': 'การจดบันทึกบนกระดาษทำให้มองไม่เห็นการหยุดย่อย (Micro-stop) ความล่าช้าตอนเปลี่ยนแม่พิมพ์ และปัญหาซ้ำซ้อนจนจบกะ',
-      'cases.c2.arch': 'รับสัญญาณจาก PLC หน้างานขับเคลื่อน State Engine (RUN / SETUP / BREAKDOWN) คำนวณ A×P×Q สด พร้อมจอ Andon Factory HMI 100vh',
-      'cases.c2.impact': 'เห็นคอขวดหน้างานได้ทันที ลดเวลาตอบสนองทีมซ่อมบำรุง และได้ข้อมูล Pareto แม่นยำสำหรับทีม SMED และ TPM',
+      'cases.c2.tag': 'แพลตฟอร์มกลาง',
+      'cases.c2.title': 'แพลตฟอร์ม Smart Factory กลางเชื่อมหลายแผนก',
+      'cases.c2.problem': 'ไฟล์สเปรดชีตแยกกันระหว่างแผนกผลิต ซ่อมบำรุง คุณภาพ และคลัง ทำให้ข้อมูลหลักซ้ำซ้อนและสูตรคำนวณ KPI ไม่ตรงกัน',
+      'cases.c2.arch': 'แพลตฟอร์ม Rust (Axum) + WASM & PostgreSQL บนสกีมา 4M Master Data ชุดเดียว รวมกฎธุรกิจที่เซิร์ฟเวอร์ คุมสิทธิ์ Cost-Center RBAC และใช้ UI Token 3 ชั้น',
+      'cases.c2.impact': 'เกิดแหล่งข้อมูลจริงเพียงหนึ่งเดียวทั้งโรงงาน ขยายโมดูลใหม่ได้เร็วขึ้น และลดภาระการกรอกข้อมูลซ้ำซ้อนข้ามกะ',
 
       'cases.c3.tag': '4M & คลังวัสดุ',
       'cases.c3.title': 'ฐานข้อมูล 4M และควบคุมสต็อกวัสดุสิ้นเปลือง',
       'cases.c3.problem': 'ทะเบียนเครื่องจักร/แม่พิมพ์ไม่เชื่อมโยงกัน และการติดตามวัสดุสิ้นเปลืองไม่เป็นระบบทำให้เกิดของขาดกะทันหันหรือสต็อกล้น',
-      'cases.c3.arch': 'ผังองค์กร โรงงาน → ฝ่าย → แผนก เชื่อมกับเครื่องจักร/แม่พิมพ์/จิ๊ก แจ้งเตือนสถานะ Min/Max อัตโนมัติ พร้อมประวัติตรวจสอบย้อนหลัง',
+      'cases.c3.arch': 'ผังองค์กร โรงงาน → ฝ่าย → แผนก เชื่อมกับเครื่องจักร/แม่พิมพ์/จิ๊ก ระบบแจ้งเตือนสถานะ Short / Risk / Normal / Over อัตโนมัติ พร้อมประวัติตรวจสอบย้อนหลัง',
       'cases.c3.impact': 'ป้องกันวัสดุสิ้นเปลืองขาดหน้างาน สร้างการตรวจสอบย้อนกลับ 4M ครบถ้วน และลดเวลาตรวจนับสต็อกประจำเดือน',
 
       'timeline.kicker': 'เส้นทางสายอาชีพ',
@@ -443,6 +445,29 @@
     });
   }
 
+  function initBlueprintTriggers() {
+    function openBlueprint(projectId) {
+      if (!projectId) return;
+      if (typeof window.openProjectBlueprint === 'function') {
+        window.openProjectBlueprint(projectId);
+      }
+    }
+
+    document.querySelectorAll('[data-open-blueprint]').forEach(function (btn) {
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        openBlueprint(btn.getAttribute('data-open-blueprint'));
+      });
+    });
+
+    document.querySelectorAll('.case-card[data-project]').forEach(function (card) {
+      card.addEventListener('click', function (ev) {
+        if (ev.target && ev.target.closest('a, button')) return;
+        openBlueprint(card.getAttribute('data-project'));
+      });
+    });
+  }
+
   function observeExternalDocumentAttrs() {
     if (!('MutationObserver' in window)) return;
     const observer = new MutationObserver(function () {
@@ -487,6 +512,7 @@
     initMobileMenu();
     initStickyElevation();
     initDemoTabs();
+    initBlueprintTriggers();
     initScrollSpy();
     initScrollReveal();
     observeExternalDocumentAttrs();
