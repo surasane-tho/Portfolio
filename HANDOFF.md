@@ -10,3 +10,4 @@
 
 ## เสร็จแล้ว
 - 2026-12-18 · ปรับเนื้อหาสำหรับผู้อ่านบริษัท IT / Industry 4.0: ป้ายสถานะทุกเคส (งานอบรม · นำร่อง · ต้นแบบ) · หัวข้อ "Key Decision" ทุกเคส (EN/TH) · ตัด 100% test coverage / plant-wide / days instead of months / Askama · AI ข้อ 04 = ด่านตรวจที่จับบั๊กได้จริง · HANDOFF.md/AGENTS.md ไม่ขึ้นเว็บ (.assetsignore) · Claude · ตรวจ: app.js parse ✓ · ภาพ 1440/390 ไม่ล้นแนวนอน · ไม่มี JS error
+- 2026-12-18 · ปี 2016/2018/2022 · Case 04 = กำลังพัฒนา · เคสหลักใหม่ "Shopfloor Management Platform" (ใช้งานจริง · ตัวเลขจากฐานจริงแบบปัดเศษ + repo · ผู้ใช้อนุมัติให้เผยแพร่) · ภาพ Case 03 ตัด "Depts Online 6/6" · deploy Cloudflare · Claude · ตรวจ: ภาพ 1440/390 ไม่ล้น · ไม่มี JS error

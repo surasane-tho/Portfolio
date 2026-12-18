@@ -358,6 +358,48 @@
         </div>
 
         <div class="pf-cases-grid">
+          <!-- Flagship: Shopfloor Management Platform (production) -->
+          <article class="pf-case-card pf-case-feature" data-reveal style="--reveal-delay: 0ms">
+            <div class="pf-case-body">
+              <div class="pf-case-meta">
+                <span class="pf-badge pf-badge-ok" data-i18n="cases.c0.tag">Shopfloor Platform</span>
+                <span class="pf-badge pf-badge-ok" data-i18n="cases.status.prod">Production · Daily Use</span>
+              </div>
+              <h3 class="pf-case-title" data-i18n="cases.c0.title">Shopfloor Management Platform — From Paper to Daily Digital Operations</h3>
+              <div class="pf-feature-metrics">
+                <div class="pf-feature-metric"><span class="pf-feature-metric-val mono">100+</span><span class="pf-feature-metric-lbl" data-i18n="cases.c0.m1">active users · 30 days</span></div>
+                <div class="pf-feature-metric"><span class="pf-feature-metric-val mono">27 / 30</span><span class="pf-feature-metric-lbl" data-i18n="cases.c0.m2">days with production logs</span></div>
+                <div class="pf-feature-metric"><span class="pf-feature-metric-val mono">1,000+</span><span class="pf-feature-metric-lbl" data-i18n="cases.c0.m3">schema migrations</span></div>
+                <div class="pf-feature-metric"><span class="pf-feature-metric-val mono">5,000+</span><span class="pf-feature-metric-lbl" data-i18n="cases.c0.m4">automated test cases</span></div>
+              </div>
+              <div class="pf-case-points pf-feature-points">
+                <div class="pf-case-point">
+                  <span class="pf-case-label" data-i18n="cases.problem">Problem</span>
+                  <p class="pf-case-text" data-i18n="cases.c0.problem">Daily production reports, downtime, 4M change approvals, attendance &amp; PPE checks, skill matrix, layered process audits and QA inspections ran on paper and per-line Excel—late, inconsistent, and hard to trace during customer / IATF 16949 audits.</p>
+                </div>
+                <div class="pf-case-point">
+                  <span class="pf-case-label" data-i18n="cases.arch">Architecture</span>
+                  <p class="pf-case-text" data-i18n="cases.c0.arch">React 19 + Vite web app on Supabase: PostgreSQL with Row-Level Security, Auth, Realtime and 32 Edge Functions; Telegram alerts for approvals; versioned SQL migrations; screens that work on low-spec shop-floor TVs and phones.</p>
+                </div>
+                <div class="pf-case-point">
+                  <span class="pf-case-label" data-i18n="cases.decision">Key Decision</span>
+                  <p class="pf-case-text" data-i18n="cases.c0.decision">One OEE formula computed in the database and frozen at shift close, so production, planning and management read the same number—and access rules enforced in the database (RLS), not only in the UI.</p>
+                </div>
+                <div class="pf-case-point pf-case-point-impact">
+                  <span class="pf-case-label" data-i18n="cases.impact">Impact</span>
+                  <p class="pf-case-text" data-i18n="cases.c0.impact">In daily use since mid-2026: 100+ active users in the last 30 days, production logs entered on 27 of the last 30 days (~4,700 records / month). Every release is gated by 5,000+ automated test cases and 15 UI sweeps (crash, mobile, print, layout).</p>
+                </div>
+              </div>
+              <div class="pf-case-foot">
+                <span class="pf-chip mono">React 19</span>
+                <span class="pf-chip mono">Supabase</span>
+                <span class="pf-chip mono">PostgreSQL RLS</span>
+                <span class="pf-chip mono">Realtime</span>
+                <span class="pf-chip mono">Edge Functions</span>
+              </div>
+            </div>
+          </article>
+
           <!-- Case 1: Assembly Line OEE — Real-Time IIoT -->
           <article class="pf-case-card case-card" data-project="assembly-oee" data-reveal style="--reveal-delay: 0ms">
             <div class="pf-case-cover">

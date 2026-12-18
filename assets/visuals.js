@@ -270,8 +270,8 @@
         <text x="225" y="39" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="var(--c-info)">SYNC</text>
 
         <rect x="266" width="122" height="58" rx="8" fill="var(--c-panel-2)" stroke="var(--c-line)" stroke-width="1"/>
-        <text x="276" y="18" font-family="var(--font-mono)" font-size="8.5" fill="var(--c-muted)">DEPTS ONLINE</text>
-        <text x="276" y="42" font-family="var(--font-mono)" font-size="18" font-weight="800" fill="var(--c-brand)">6 / 6</text>
+        <text x="276" y="18" font-family="var(--font-mono)" font-size="8.5" fill="var(--c-muted)">MIGRATIONS</text>
+        <text x="276" y="42" font-family="var(--font-mono)" font-size="18" font-weight="800" fill="var(--c-brand)">47</text>
       </g>
 
       <!-- Sticky DataTable Card -->
@@ -671,7 +671,7 @@
     const top = document.createElement('div');
     top.className = 'sf-wh-top';
     top.innerHTML =
-      '<span class="sf-wh-chip"><span class="sf-wh-dot"></span>STOCK ENGINE • LIVE</span>' +
+      '<span class="sf-wh-chip"><span class="sf-wh-dot"></span>STOCK ENGINE • IN DEV</span>' +
       '<span class="sf-wh-chip">MIN / CUR / MAX</span>';
 
     const bar = document.createElement('div');
