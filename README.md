@@ -1,10 +1,10 @@
 # Smart Factory & Production Engineering Portfolio
 
 **Surasane Thongsan** — Production & Smart Factory Systems Engineer  
-Bridging Automotive Stamping/Assembly Engineering (10+ years) with Full-Stack Smart Factory Systems (Rust, TypeScript, PostgreSQL, PLC/HMI, Real-Time OEE).
+Bridging Automotive Stamping/Assembly Engineering (10 years) with Full-Stack Smart Factory Systems (Rust, TypeScript, PostgreSQL, PLC/HMI, Real-Time OEE).
 
 > **พอร์ตโฟลิโอวิศวกรรมการผลิตและระบบโรงงานอัจฉริยะ (Smart Factory)**  
-> ผสานประสบการณ์วิศวกรรมปั๊มขึ้นรูปและประกอบชิ้นส่วนยานยนต์มากกว่า 10 ปี เข้ากับการพัฒนาระบบ Smart Factory ครบวงจร ทั้งระบบ OEE แบบเรียลไทม์, ฐานข้อมูลกลาง 4M และมาตรฐาน UI สำหรับโรงงาน
+> ผสานประสบการณ์วิศวกรรมปั๊มขึ้นรูปและประกอบชิ้นส่วนยานยนต์10 ปี เข้ากับการพัฒนาระบบ Smart Factory ครบวงจร ทั้งระบบ OEE แบบเรียลไทม์, ฐานข้อมูลกลาง 4M และมาตรฐาน UI สำหรับโรงงาน
 
 🔗 **Live Demo / ชมตัวอย่างใช้งานจริง (Cloudflare Workers):** [https://surasane-portfolio.smart-factory-portfolio.workers.dev](https://surasane-portfolio.smart-factory-portfolio.workers.dev)
 
