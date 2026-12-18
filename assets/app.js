@@ -1,0 +1,495 @@
+/* ==========================================================================
+   Smart Factory Portfolio — Main Application Controller (app.js)
+   Handles: Theme switching (Light/Dark/HMI), Density (Comfort/Compact),
+            EN/TH i18n, Demo tabs & mounts, Visuals render hook,
+            Scroll-reveal animations, Sticky navbar elevation, Mobile drawer,
+            and Active section ScrollSpy.
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  const STORAGE_THEME = 'sf_portfolio_theme';
+  const STORAGE_DENSITY = 'sf_portfolio_density';
+  const STORAGE_LANG = 'sf_portfolio_lang';
+
+  const I18N = {
+    en: {
+      'brand.role': 'Smart Factory & Production Engineer',
+      'nav.overview': 'Overview',
+      'nav.demos': 'Live Demos',
+      'nav.cases': 'Case Studies',
+      'nav.career': 'Career',
+      'nav.skills': 'Skills',
+      'nav.contact': 'Contact',
+      'theme.light': 'Light',
+      'theme.dark': 'Dark',
+      'theme.hmi': 'HMI',
+      'density.comfort': 'Comfort',
+      'density.compact': 'Compact',
+
+      'hero.kicker': 'Smart Factory & Production Engineering',
+      'hero.title1': 'Shop-Floor Engineering meets',
+      'hero.title2': 'Full-Stack Smart Factory Systems',
+      'hero.lead': '10+ years in Tier-1 automotive stamping & assembly engineering paired with modern software architecture—shipping real-time OEE telemetry, 4M master platforms, and 100vh Factory HMI screens in Rust, TypeScript & PostgreSQL.',
+      'hero.ctaDemos': 'Try Live Demos',
+      'hero.ctaGithub': 'GitHub Profile',
+      'hero.stat1': '10+ Years Manufacturing',
+      'hero.stat2': 'Rust + Full-Stack',
+      'hero.stat3': '4M & OEE Systems',
+
+      'profile.badge': 'Tier-1 Automotive · OT + IT',
+      'profile.role': 'Smart Factory & Production Systems Engineer',
+
+      'demos.kicker': 'Interactive Showcase',
+      'demos.title': 'Live Smart Factory Demos',
+      'demos.sub': 'Explore working browser simulations powered by 100% synthetic Demo Plant data. Switch modules below or toggle Light, Dark, and Factory HMI modes in real time.',
+      'demos.badge': '100% Synthetic Demo Data',
+      'demos.tab1': 'Smart OEE & Factory HMI',
+      'demos.tab2': '4M Master & Org Chart',
+      'demos.tab3': 'UI Design System',
+
+      'cases.kicker': 'Anonymized Engineering Impact',
+      'cases.title': 'Engineering Case Studies',
+      'cases.sub': 'Representative shop-floor digital transformation systems generalized from high-volume Tier-1 automotive manufacturing environments.',
+      'cases.problem': 'Problem',
+      'cases.arch': 'Architecture',
+      'cases.impact': 'Impact',
+
+      'cases.c1.tag': 'Core Platform',
+      'cases.c1.title': 'Multi-Department Smart Factory Core Platform',
+      'cases.c1.problem': 'Disconnected spreadsheets across Production, Maintenance, Quality, and Store caused duplicate master data and conflicting KPI formulas.',
+      'cases.c1.arch': 'Modular Rust & PostgreSQL platform with a single 4M schema, server-first business rules, Cost-Center RBAC, and shared 3-layer UI tokens.',
+      'cases.c1.impact': 'Established one source of truth plant-wide, accelerated new module rollouts, and eliminated manual cross-shift re-entry.',
+
+      'cases.c2.tag': 'OEE & Telemetry',
+      'cases.c2.title': 'Real-Time OEE & Breakdown Analytics',
+      'cases.c2.problem': 'Paper tally sheets hid micro-stoppages, die changeover overruns, and recurring press faults until end-of-shift reviews.',
+      'cases.c2.arch': 'Edge PLC signal capture driving a live state engine (RUN / SETUP / BREAKDOWN), real-time A×P×Q math, and 100vh Factory HMI Andon screens.',
+      'cases.c2.impact': 'Delivered instant shop-floor bottleneck visibility, faster maintenance dispatch, and accurate Pareto logs for SMED & TPM teams.',
+
+      'cases.c3.tag': '4M & Inventory',
+      'cases.c3.title': '4M Master Data & Consumable Inventory Control',
+      'cases.c3.problem': 'Unlinked machine/die registries and informal consumable tracking triggered line-side stockouts and excess safety stock.',
+      'cases.c3.arch': 'Plant → Division → Section hierarchy linked to Machines/Dies/Jigs, automated Min/Max status alerts, and auditable movement logs.',
+      'cases.c3.impact': 'Prevented unplanned consumable shortages, enforced clean 4M traceability, and streamlined monthly stock reconciliation.',
+
+      'timeline.kicker': 'Career Progression',
+      'timeline.heading': 'From Shop-Floor Process to Full-Stack Systems',
+      'timeline.sub': 'A decade inside Tier-1 automotive stamping and assembly plants—progressing from hands-on press line engineering to architecting end-to-end Smart Factory platforms.',
+      'timeline.org': 'Tier-1 Automotive Plant',
+      'timeline.r3.role': 'Smart Factory & Production Systems Engineer',
+      'timeline.r3.desc': 'Architecting unified shop-floor software platforms (Rust, TypeScript, PostgreSQL) covering real-time OEE telemetry, 4M master data, preventive maintenance, and 3-mode Factory HMI standards.',
+      'timeline.r2.role': 'Senior Production & Lean Improvement Engineer',
+      'timeline.r2.desc': 'Led OEE loss-tree analysis, SMED die changeover reduction, MTBF/MTTR breakdown elimination, and standardized 4M change management across press and assembly lines.',
+      'timeline.r1.role': 'Production & Stamping Process Engineer',
+      'timeline.r1.desc': 'Managed tandem & progressive stamping operations, cycle-time balancing, die/jig readiness, and quality defect containment on high-volume automotive lines.',
+
+      'arch.p1.title': '3-Layer Zero-Hex Tokens',
+      'arch.p1.desc': 'One design grammar from office desks to 55-inch Factory HMI Andon displays.',
+      'arch.p2.title': 'Server-First Business Rules',
+      'arch.p2.desc': 'OEE math, Min/Max thresholds, and RBAC live once on the server—never duplicated.',
+      'arch.p3.title': 'Strict Module Boundaries',
+      'arch.p3.desc': 'Independent department modules share canonical 4M tables without tangled dependencies.',
+
+      'skills.kicker': 'Cross-Disciplinary Capability',
+      'skills.title': 'Skills & Architecture Stack',
+      'skills.sub': 'Combining practical automotive shop-floor engineering with production-grade full-stack software development.',
+      'skills.mfg.title': 'Manufacturing & Lean Engineering',
+      'skills.mfg.badge': 'Shop Floor · 10+ yrs',
+      'skills.mfg.s1': 'Automotive Stamping & Assembly Operations',
+      'skills.mfg.s2': 'OEE Loss-Tree, SMED & Cycle-Time Balancing',
+      'skills.mfg.s3': '4M Change Management & Master Data Governance',
+      'skills.mfg.s4': 'TPM, Breakdown Analysis (MTBF / MTTR) & IATF 16949',
+      'skills.ot.title': 'OT Telemetry & Factory HMI',
+      'skills.ot.badge': 'Edge / HMI',
+      'skills.ot.desc': 'Real-time PLC cycle capture, press stroke counters, die ID verification, and zero-scroll 100vh Andon screens built for harsh shop-floor visibility.',
+      'skills.ds.title': 'UI Systems & Architecture',
+      'skills.ds.badge': 'Standards',
+      'skills.ds.desc': '3-layer zero-hex CSS tokens, 9-state 0px-shift controls, sticky data tables, and strict server-side domain boundaries across plant modules.',
+      'skills.tech.title': 'Full-Stack Industrial Software',
+      'skills.tech.badge': 'Production',
+      'skills.tech.s1': 'Rust (Axum, Leptos WASM, SQLx, Askama)',
+      'skills.tech.s2': 'TypeScript / JavaScript / Node.js / React',
+      'skills.tech.s3': 'PostgreSQL Schema Design, Migrations & Query Tuning',
+      'skills.tech.s5': 'Design Systems, Responsive Web & Offline-Capable Assets',
+
+      'cta.kicker': 'Get In Touch',
+      'cta.title': 'Let\u2019s Build Resilient Smart Factory Systems',
+      'cta.sub': 'Interested in shop-floor digitalization, real-time OEE telemetry, 4M master platforms, or industrial full-stack engineering? Reach out directly.',
+
+      'footer.note': 'Public portfolio showcase. All live demo metrics, machine codes, cost centers, and personnel records are 100% synthetic demonstration data.'
+    },
+    th: {
+      'brand.role': 'วิศวกรการผลิตและระบบ Smart Factory',
+      'nav.overview': 'ภาพรวม',
+      'nav.demos': 'เดโมโต้ตอบได้',
+      'nav.cases': 'กรณีศึกษา',
+      'nav.career': 'เส้นทางอาชีพ',
+      'nav.skills': 'ทักษะ',
+      'nav.contact': 'ติดต่อ',
+      'theme.light': 'สว่าง',
+      'theme.dark': 'มืด',
+      'theme.hmi': 'HMI',
+      'density.comfort': 'สบายตา',
+      'density.compact': 'กระชับ',
+
+      'hero.kicker': 'วิศวกรรมการผลิต & ระบบโรงงานอัจฉริยะ',
+      'hero.title1': 'วิศวกรรมหน้างานผลิตผสาน',
+      'hero.title2': 'ระบบ Smart Factory แบบ Full-Stack',
+      'hero.lead': 'ประสบการณ์กว่า 10 ปีในงานปั๊มขึ้นรูปและประกอบชิ้นส่วนยานยนต์ Tier-1 ผสานสถาปัตยกรรมซอฟต์แวร์สมัยใหม่ พัฒนาระบบ OEE เรียลไทม์ ฐานข้อมูลกลาง 4M และหน้าจอ Factory HMI 100vh ด้วย Rust, TypeScript และ PostgreSQL',
+      'hero.ctaDemos': 'ทดลองเล่น Live Demos',
+      'hero.ctaGithub': 'โปรไฟล์ GitHub',
+      'hero.stat1': '10+ ปี วิศวกรรมการผลิต',
+      'hero.stat2': 'Rust + Full-Stack',
+      'hero.stat3': 'ระบบ 4M & OEE',
+
+      'profile.badge': 'ยานยนต์ Tier-1 · OT + IT',
+      'profile.role': 'วิศวกรระบบ Smart Factory และการผลิต',
+
+      'demos.kicker': 'ระบบจำลองแบบโต้ตอบได้',
+      'demos.title': 'Live Smart Factory Demos',
+      'demos.sub': 'ทดลองใช้งานระบบจำลองบนเบราว์เซอร์ด้วยข้อมูลสมมติ 100% (Demo Plant) สลับโมดูลด้านล่าง หรือเปลี่ยนธีม สว่าง / มืด / Factory HMI ได้ทันที',
+      'demos.badge': 'ข้อมูลจำลอง 100% (Synthetic)',
+      'demos.tab1': 'Smart OEE & หน้าจอ HMI',
+      'demos.tab2': 'ฐานข้อมูล 4M & ผังองค์กร',
+      'demos.tab3': 'ระบบมาตรฐาน UI Design',
+
+      'cases.kicker': 'ผลงานวิศวกรรม (ไม่ระบุชื่อองค์กร)',
+      'cases.title': 'กรณีศึกษาทางวิศวกรรม',
+      'cases.sub': 'รูปแบบการเปลี่ยนผ่านสู่โรงงานดิจิทัลที่สรุปจากประสบการณ์จริงในโรงงานชิ้นส่วนยานยนต์ระดับ Tier-1',
+      'cases.problem': 'ปัญหาหน้างาน',
+      'cases.arch': 'สถาปัตยกรรมระบบ',
+      'cases.impact': 'ผลลัพธ์ที่ได้',
+
+      'cases.c1.tag': 'แพลตฟอร์มกลาง',
+      'cases.c1.title': 'แพลตฟอร์ม Smart Factory กลางเชื่อมหลายแผนก',
+      'cases.c1.problem': 'ไฟล์สเปรดชีตแยกกันระหว่างแผนกผลิต ซ่อมบำรุง คุณภาพ และคลัง ทำให้ข้อมูลหลักซ้ำซ้อนและสูตรคำนวณ KPI ไม่ตรงกัน',
+      'cases.c1.arch': 'แพลตฟอร์ม Rust & PostgreSQL แบบโมดูลาร์บนสกีมา 4M ชุดเดียว รวมกฎธุรกิจที่เซิร์ฟเวอร์ คุมสิทธิ์ตาม Cost Center และใช้ UI Token 3 ชั้นร่วมกัน',
+      'cases.c1.impact': 'เกิดแหล่งข้อมูลจริงเพียงหนึ่งเดียวทั้งโรงงาน ขยายโมดูลใหม่ได้เร็วขึ้น และลดภาระการกรอกข้อมูลซ้ำซ้อนข้ามกะ',
+
+      'cases.c2.tag': 'OEE & เทเลเมทรี',
+      'cases.c2.title': 'ระบบวิเคราะห์ OEE และเครื่องจักรเสียแบบเรียลไทม์',
+      'cases.c2.problem': 'การจดบันทึกบนกระดาษทำให้มองไม่เห็นการหยุดย่อย (Micro-stop) ความล่าช้าตอนเปลี่ยนแม่พิมพ์ และปัญหาซ้ำซ้อนจนจบกะ',
+      'cases.c2.arch': 'รับสัญญาณจาก PLC หน้างานขับเคลื่อน State Engine (RUN / SETUP / BREAKDOWN) คำนวณ A×P×Q สด พร้อมจอ Andon Factory HMI 100vh',
+      'cases.c2.impact': 'เห็นคอขวดหน้างานได้ทันที ลดเวลาตอบสนองทีมซ่อมบำรุง และได้ข้อมูล Pareto แม่นยำสำหรับทีม SMED และ TPM',
+
+      'cases.c3.tag': '4M & คลังวัสดุ',
+      'cases.c3.title': 'ฐานข้อมูล 4M และควบคุมสต็อกวัสดุสิ้นเปลือง',
+      'cases.c3.problem': 'ทะเบียนเครื่องจักร/แม่พิมพ์ไม่เชื่อมโยงกัน และการติดตามวัสดุสิ้นเปลืองไม่เป็นระบบทำให้เกิดของขาดกะทันหันหรือสต็อกล้น',
+      'cases.c3.arch': 'ผังองค์กร โรงงาน → ฝ่าย → แผนก เชื่อมกับเครื่องจักร/แม่พิมพ์/จิ๊ก แจ้งเตือนสถานะ Min/Max อัตโนมัติ พร้อมประวัติตรวจสอบย้อนหลัง',
+      'cases.c3.impact': 'ป้องกันวัสดุสิ้นเปลืองขาดหน้างาน สร้างการตรวจสอบย้อนกลับ 4M ครบถ้วน และลดเวลาตรวจนับสต็อกประจำเดือน',
+
+      'timeline.kicker': 'เส้นทางสายอาชีพ',
+      'timeline.heading': 'จากวิศวกรรมหน้างานสู่สถาปนิกระบบ Full-Stack',
+      'timeline.sub': 'หนึ่งทศวรรษในโรงงานปั๊มขึ้นรูปและประกอบชิ้นส่วนยานยนต์ Tier-1 เติบโตจากการคุมไลน์ปั๊มจริงสู่การออกแบบแพลตฟอร์ม Smart Factory ครบวงจร',
+      'timeline.org': 'โรงงานชิ้นส่วนยานยนต์ Tier-1',
+      'timeline.r3.role': 'วิศวกรระบบ Smart Factory และการผลิต',
+      'timeline.r3.desc': 'ออกแบบและพัฒนาแพลตฟอร์มซอฟต์แวร์โรงงาน (Rust, TypeScript, PostgreSQL) ครอบคลุม OEE เรียลไทม์ ฐานข้อมูล 4M ซ่อมบำรุงเชิงป้องกัน และมาตรฐานหน้าจอ HMI 3 โหมด',
+      'timeline.r2.role': 'วิศวกรการผลิตอาวุโสและปรับปรุงกระบวนการ (Lean)',
+      'timeline.r2.desc': 'นำทีมวิเคราะห์ Loss-Tree ของ OEE ลดเวลาเปลี่ยนแม่พิมพ์ด้วย SMED วิเคราะห์ MTBF/MTTR ลดเครื่องจักรเสีย และวางมาตรฐานการควบคุมการเปลี่ยนแปลง 4M',
+      'timeline.r1.role': 'วิศวกรกระบวนการผลิตและปั๊มขึ้นรูป',
+      'timeline.r1.desc': 'ดูแลสายการผลิตปั๊มขึ้นรูป Tandem และ Progressive ปรับสมดุล Cycle Time เตรียมความพร้อมแม่พิมพ์/จิ๊ก และควบคุมคุณภาพชิ้นงานปริมาณสูง',
+
+      'arch.p1.title': 'Token 3 ชั้น ไร้สี Hex ตายตัว',
+      'arch.p1.desc': 'ไวยากรณ์การออกแบบชุดเดียวตั้งแต่จอสำนักงานจนถึงจอ Andon Factory HMI 55 นิ้ว',
+      'arch.p2.title': 'กฎธุรกิจอยู่ที่เซิร์ฟเวอร์',
+      'arch.p2.desc': 'สูตร OEE เกณฑ์ Min/Max และสิทธิ์ RBAC อยู่ที่เซิร์ฟเวอร์จุดเดียว ไม่เขียนซ้ำในหน้าเว็บ',
+      'arch.p3.title': 'ขอบเขตโมดูลชัดเจน',
+      'arch.p3.desc': 'แต่ละแผนกแยกโมดูลอิสระแต่ใช้ตารางกลาง 4M ร่วมกัน ลดการผูกมัดที่ซับซ้อน',
+
+      'skills.kicker': 'ขีดความสามารถข้ามสายงาน',
+      'skills.title': 'ทักษะและสถาปัตยกรรมเทคโนโลยี',
+      'skills.sub': 'ผสานประสบการณ์วิศวกรรมหน้างานอุตสาหกรรมยานยนต์เข้ากับการพัฒนาซอฟต์แวร์ Full-Stack ระดับใช้งานจริง',
+      'skills.mfg.title': 'วิศวกรรมการผลิตและ Lean',
+      'skills.mfg.badge': 'หน้างานผลิต · 10+ ปี',
+      'skills.mfg.s1': 'การผลิตปั๊มขึ้นรูปและประกอบชิ้นส่วนยานยนต์',
+      'skills.mfg.s2': 'วิเคราะห์ OEE Loss-Tree, SMED และปรับสมดุลไลน์',
+      'skills.mfg.s3': 'การจัดการการเปลี่ยนแปลง 4M และธรรมาภิบาลข้อมูลหลัก',
+      'skills.mfg.s4': 'TPM, วิเคราะห์เครื่องจักรเสีย (MTBF / MTTR) & IATF 16949',
+      'skills.ot.title': 'เทเลเมทรีหน้างาน & Factory HMI',
+      'skills.ot.badge': 'Edge / HMI',
+      'skills.ot.desc': 'รับสัญญาณ Cycle จาก PLC นับสโตรกเครื่องปั๊ม ตรวจสอบรหัสแม่พิมพ์ และหน้าจอ Andon 100vh คอนทราสต์สูงไร้สโครลสำหรับหน้างานจริง',
+      'skills.ds.title': 'ระบบมาตรฐาน UI & สถาปัตยกรรม',
+      'skills.ds.badge': 'มาตรฐานระบบ',
+      'skills.ds.desc': 'CSS Token 3 ชั้นไร้สี Hex ปุ่มและช่องกรอก 9 สถานะไม่ขยับ (0px Shift) ตาราง Sticky และขอบเขตโดเมนเซิร์ฟเวอร์ชัดเจน',
+      'skills.tech.title': 'ซอฟต์แวร์อุตสาหกรรม Full-Stack',
+      'skills.tech.badge': 'ระดับใช้งานจริง',
+      'skills.tech.s1': 'Rust (Axum, Leptos WASM, SQLx, Askama)',
+      'skills.tech.s2': 'TypeScript / JavaScript / Node.js / React',
+      'skills.tech.s3': 'ออกแบบฐานข้อมูล Migration และปรับแต่ง PostgreSQL',
+      'skills.tech.s5': 'Design Systems, Responsive Web & Offline-Capable Assets',
+
+      'cta.kicker': 'ติดต่อพูดคุย',
+      'cta.title': 'ร่วมสร้างระบบ Smart Factory ที่เสถียรและใช้งานได้จริง',
+      'cta.sub': 'สนใจงานเปลี่ยนผ่านโรงงานสู่ดิจิทัล ระบบ OEE เรียลไทม์ ฐานข้อมูลกลาง 4M หรือการพัฒนาซอฟต์แวร์อุตสาหกรรม สามารถติดต่อได้โดยตรง',
+
+      'footer.note': 'เว็บไซต์พอร์ตโฟลิโอสาธารณะ ตัวเลข KPI รหัสเครื่องจักร Cost Center และรายชื่อพนักงานในเดโมทั้งหมดเป็นข้อมูลจำลอง 100%'
+    }
+  };
+
+  function safeStorageGet(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function safeStorageSet(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch (_) {
+      /* ignore storage quota or privacy restrictions */
+    }
+  }
+
+  function syncThemeButtons(theme) {
+    document.querySelectorAll('[data-theme-btn]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-theme-btn') === theme ? 'true' : 'false');
+    });
+  }
+
+  function applyTheme(theme) {
+    const valid = theme === 'dark' || theme === 'hmi' ? theme : 'light';
+    document.documentElement.dataset.theme = valid;
+    syncThemeButtons(valid);
+    safeStorageSet(STORAGE_THEME, valid);
+  }
+
+  function syncDensityButtons(density) {
+    document.querySelectorAll('[data-density-btn]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-density-btn') === density ? 'true' : 'false');
+    });
+  }
+
+  function applyDensity(density) {
+    const valid = density === 'compact' ? 'compact' : 'comfort';
+    document.documentElement.dataset.density = valid;
+    syncDensityButtons(valid);
+    safeStorageSet(STORAGE_DENSITY, valid);
+  }
+
+  function applyLang(lang) {
+    const valid = lang === 'th' ? 'th' : 'en';
+    const dict = I18N[valid] || I18N.en;
+    document.documentElement.lang = valid;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) {
+        el.textContent = dict[key];
+      }
+    });
+    document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-lang-btn') === valid ? 'true' : 'false');
+    });
+    safeStorageSet(STORAGE_LANG, valid);
+  }
+
+  function initDemoTabs() {
+    const tabs = Array.prototype.slice.call(document.querySelectorAll('[data-demo-tab]'));
+    const panels = {
+      oee: document.getElementById('panel-oee'),
+      '4m': document.getElementById('panel-4m'),
+      ui: document.getElementById('panel-ui')
+    };
+
+    function activateTab(key) {
+      tabs.forEach(function (tab) {
+        const isTarget = tab.getAttribute('data-demo-tab') === key;
+        tab.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+      });
+      Object.keys(panels).forEach(function (panelKey) {
+        const panel = panels[panelKey];
+        if (!panel) return;
+        panel.hidden = panelKey !== key;
+      });
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        activateTab(tab.getAttribute('data-demo-tab'));
+      });
+    });
+  }
+
+  function mountVisualsAndDemos() {
+    if (typeof window.renderVisuals === 'function') {
+      try {
+        window.renderVisuals();
+      } catch (err) {
+        if (window.console && console.error) {
+          console.error('[Portfolio] Failed to render visuals', err);
+        }
+      }
+    }
+
+    const mounts = [
+      { id: 'demo-oee', fn: 'initOeeDemo' },
+      { id: 'demo-4m', fn: 'initMasterDemo' },
+      { id: 'demo-ui', fn: 'initUiDemo' }
+    ];
+
+    mounts.forEach(function (item) {
+      const el = document.getElementById(item.id);
+      if (!el) return;
+      if (typeof window[item.fn] === 'function') {
+        try {
+          el.innerHTML = '';
+          window[item.fn](el);
+        } catch (err) {
+          el.innerHTML = '<div class="pf-demo-placeholder">Unable to initialize demo module.</div>';
+          if (window.console && console.error) {
+            console.error('[Portfolio] Failed to mount ' + item.fn, err);
+          }
+        }
+      }
+    });
+  }
+
+  function initScrollReveal() {
+    const targets = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+    if (targets.length === 0) return;
+
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      targets.forEach(function (el) {
+        el.classList.add('is-visible');
+      });
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+    );
+
+    targets.forEach(function (el) {
+      observer.observe(el);
+    });
+  }
+
+  function initStickyElevation() {
+    const topbar = document.getElementById('pf-topbar');
+    if (!topbar) return;
+
+    function update() {
+      topbar.classList.toggle('is-scrolled', window.scrollY > 10);
+    }
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+
+  function initMobileMenu() {
+    const btn = document.getElementById('mobile-menu-btn');
+    const drawer = document.getElementById('mobile-drawer');
+    if (!btn || !drawer) return;
+
+    function closeDrawer() {
+      drawer.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    btn.addEventListener('click', function () {
+      const open = drawer.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    drawer.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeDrawer);
+    });
+
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && drawer.classList.contains('is-open')) {
+        closeDrawer();
+        btn.focus();
+      }
+    });
+  }
+
+  function initScrollSpy() {
+    const links = Array.prototype.slice.call(document.querySelectorAll('.pf-nav .pf-nav-link'));
+    const sections = links
+      .map(function (link) {
+        const href = link.getAttribute('href');
+        return href && href.startsWith('#') ? document.querySelector(href) : null;
+      })
+      .filter(Boolean);
+
+    if (!('IntersectionObserver' in window) || sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          const id = '#' + entry.target.id;
+          links.forEach(function (link) {
+            link.classList.toggle('is-active', link.getAttribute('href') === id);
+          });
+        });
+      },
+      { rootMargin: '-25% 0px -60% 0px', threshold: 0.05 }
+    );
+
+    sections.forEach(function (sec) {
+      observer.observe(sec);
+    });
+  }
+
+  function observeExternalDocumentAttrs() {
+    if (!('MutationObserver' in window)) return;
+    const observer = new MutationObserver(function () {
+      const currentTheme = document.documentElement.dataset.theme || 'light';
+      const currentDensity = document.documentElement.dataset.density || 'comfort';
+      syncThemeButtons(currentTheme);
+      syncDensityButtons(currentDensity);
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme', 'data-density']
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const savedTheme = safeStorageGet(STORAGE_THEME) || document.documentElement.dataset.theme || 'light';
+    const savedDensity = safeStorageGet(STORAGE_DENSITY) || document.documentElement.dataset.density || 'comfort';
+    const savedLang = safeStorageGet(STORAGE_LANG) || 'en';
+
+    applyTheme(savedTheme);
+    applyDensity(savedDensity);
+    applyLang(savedLang);
+
+    document.querySelectorAll('[data-theme-btn]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyTheme(btn.getAttribute('data-theme-btn'));
+      });
+    });
+
+    document.querySelectorAll('[data-density-btn]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyDensity(btn.getAttribute('data-density-btn'));
+      });
+    });
+
+    document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyLang(btn.getAttribute('data-lang-btn'));
+      });
+    });
+
+    initMobileMenu();
+    initStickyElevation();
+    initDemoTabs();
+    initScrollSpy();
+    initScrollReveal();
+    observeExternalDocumentAttrs();
+    mountVisualsAndDemos();
+  });
+})();

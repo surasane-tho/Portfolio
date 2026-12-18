@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-density="comfort">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surasane Thongsan · Smart Factory &amp; Production Engineer</title>
+  <meta name="description" content="Smart Factory &amp; Production Engineering Portfolio — Automotive Stamping &amp; Assembly Engineering bridged with Full-Stack Industrial Systems (Rust, TypeScript, PostgreSQL, PLC/HMI, OEE).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <!-- Glassmorphism Sticky Navbar -->
+  <header class="pf-topbar" id="pf-topbar" role="banner">
+    <div class="pf-container pf-topbar-inner">
+      <a class="pf-brand" href="#overview">
+        <span class="pf-brand-avatar-wrap">
+          <img src="assets/img/avatar.png" alt="Surasane Thongsan" class="pf-brand-avatar" width="36" height="36">
+        </span>
+        <span class="pf-brand-text">
+          <span class="pf-brand-name">Surasane Thongsan</span>
+          <span class="pf-brand-role" data-i18n="brand.role">Smart Factory &amp; Production Engineer</span>
+        </span>
+      </a>
+
+      <nav class="pf-nav" aria-label="Primary navigation">
+        <a class="pf-nav-link is-active" href="#overview" data-i18n="nav.overview">Overview</a>
+        <a class="pf-nav-link" href="#demos" data-i18n="nav.demos">Live Demos</a>
+        <a class="pf-nav-link" href="#case-studies" data-i18n="nav.cases">Case Studies</a>
+        <a class="pf-nav-link" href="#career" data-i18n="nav.career">Career</a>
+        <a class="pf-nav-link" href="#skills" data-i18n="nav.skills">Skills</a>
+      </nav>
+
+      <div class="pf-controls">
+        <div class="pf-seg pf-seg-pill" role="group" aria-label="Language">
+          <button type="button" class="pf-seg-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="pf-seg-btn" data-lang-btn="th" aria-pressed="false">TH</button>
+        </div>
+        <div class="pf-seg pf-seg-pill" role="group" aria-label="Theme">
+          <button type="button" class="pf-seg-btn" data-theme-btn="light" aria-pressed="true" data-i18n="theme.light">Light</button>
+          <button type="button" class="pf-seg-btn" data-theme-btn="dark" aria-pressed="false" data-i18n="theme.dark">Dark</button>
+          <button type="button" class="pf-seg-btn" data-theme-btn="hmi" aria-pressed="false" data-i18n="theme.hmi">HMI</button>
+        </div>
+      </div>
+
+      <button type="button" class="pf-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="pf-mobile-drawer" id="mobile-drawer">
+      <nav class="pf-mobile-nav" aria-label="Mobile navigation">
+        <a class="pf-nav-link" href="#overview" data-i18n="nav.overview">Overview</a>
+        <a class="pf-nav-link" href="#demos" data-i18n="nav.demos">Live Demos</a>
+        <a class="pf-nav-link" href="#case-studies" data-i18n="nav.cases">Case Studies</a>
+        <a class="pf-nav-link" href="#career" data-i18n="nav.career">Career</a>
+        <a class="pf-nav-link" href="#skills" data-i18n="nav.skills">Skills</a>
+        <a class="pf-nav-link" href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <div class="pf-mobile-controls">
+        <div class="pf-seg pf-seg-pill" role="group" aria-label="Language">
+          <button type="button" class="pf-seg-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="pf-seg-btn" data-lang-btn="th" aria-pressed="false">TH</button>
+        </div>
+        <div class="pf-seg pf-seg-pill" role="group" aria-label="Theme">
+          <button type="button" class="pf-seg-btn" data-theme-btn="light" aria-pressed="true" data-i18n="theme.light">Light</button>
+          <button type="button" class="pf-seg-btn" data-theme-btn="dark" aria-pressed="false" data-i18n="theme.dark">Dark</button>
+          <button type="button" class="pf-seg-btn" data-theme-btn="hmi" aria-pressed="false" data-i18n="theme.hmi">HMI</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Editorial Split Hero -->
+    <section class="pf-hero" id="overview">
+      <div class="pf-hero-ambient" aria-hidden="true"></div>
+      <div class="pf-hero-grid-bg" aria-hidden="true"></div>
+
+      <div class="pf-container pf-hero-inner">
+        <div class="pf-hero-copy" data-reveal>
+          <div class="pf-eyebrow">
+            <span class="pf-pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.kicker">Smart Factory &amp; Production Engineering</span>
+          </div>
+
+          <h1 class="pf-hero-title">
+            <span data-i18n="hero.title1">Shop-Floor Engineering meets</span>
+            <span class="pf-hero-accent" data-i18n="hero.title2">Full-Stack Smart Factory Systems</span>
+          </h1>
+
+          <p class="pf-hero-lead" data-i18n="hero.lead">
+            10+ years in Tier-1 automotive stamping &amp; assembly engineering paired with modern software architecture—shipping real-time OEE telemetry, 4M master platforms, and 100vh Factory HMI screens in Rust, TypeScript &amp; PostgreSQL.
+          </p>
+
+          <div class="pf-hero-actions">
+            <a class="pf-btn pf-btn-primary pf-btn-lg" href="#demos">
+              <span data-i18n="hero.ctaDemos">Try Live Demos</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a class="pf-btn pf-btn-ghost pf-btn-lg" href="https://github.com/surasane-tho" target="_blank" rel="noopener noreferrer">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
+              </svg>
+              <span data-i18n="hero.ctaGithub">GitHub Profile</span>
+            </a>
+          </div>
+
+          <div class="pf-stat-pills" aria-label="Key highlights">
+            <div class="pf-stat-pill">
+              <span class="pf-stat-pill-dot pf-dot-ok" aria-hidden="true"></span>
+              <span data-i18n="hero.stat1">10+ Years Manufacturing</span>
+            </div>
+            <div class="pf-stat-pill">
+              <span class="pf-stat-pill-dot pf-dot-info" aria-hidden="true"></span>
+              <span data-i18n="hero.stat2">Rust + Full-Stack</span>
+            </div>
+            <div class="pf-stat-pill">
+              <span class="pf-stat-pill-dot pf-dot-brand" aria-hidden="true"></span>
+              <span data-i18n="hero.stat3">4M &amp; OEE Systems</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Modern Profile Card + Live Telemetry Visual -->
+        <aside class="pf-profile-stage" data-reveal style="--reveal-delay: 90ms" aria-label="Engineer profile showcase">
+          <div class="pf-profile-card">
+            <div class="pf-profile-top">
+              <div class="pf-portrait-ring">
+                <img src="assets/img/avatar.png" alt="Surasane Thongsan" class="pf-portrait-img" width="96" height="96">
+              </div>
+              <div class="pf-profile-meta">
+                <div class="pf-profile-badge">
+                  <span class="pf-pulse-dot" aria-hidden="true"></span>
+                  <span data-i18n="profile.badge">Tier-1 Automotive · OT + IT</span>
+                </div>
+                <h2 class="pf-profile-name">Surasane Thongsan</h2>
+                <p class="pf-profile-title" data-i18n="profile.role">Smart Factory &amp; Production Systems Engineer</p>
+                <div class="pf-profile-chips">
+                  <span class="pf-chip mono">Rust</span>
+                  <span class="pf-chip mono">TypeScript</span>
+                  <span class="pf-chip mono">PostgreSQL</span>
+                  <span class="pf-chip mono">PLC / HMI</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pf-profile-visual-wrap">
+              <div class="pf-profile-visual-bar">
+                <span class="mono pf-visual-label">LIVE TELEMETRY PREVIEW</span>
+                <span class="pf-badge pf-badge-ok mono">A × P × Q</span>
+              </div>
+              <div id="hero-visual" class="pf-hero-visual" aria-label="Smart factory telemetry artwork"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Interactive Live Demos inside App Window Frame -->
+    <section class="pf-section" id="demos">
+      <div class="pf-container">
+        <div class="pf-section-head" data-reveal>
+          <div>
+            <div class="pf-kicker" data-i18n="demos.kicker">Interactive Showcase</div>
+            <h2 class="pf-section-title" data-i18n="demos.title">Live Smart Factory Demos</h2>
+            <p class="pf-section-sub" data-i18n="demos.sub">
+              Explore working browser simulations powered by 100% synthetic Demo Plant data. Switch modules below or toggle Light, Dark, and Factory HMI modes in real time.
+            </p>
+          </div>
+          <span class="pf-badge pf-badge-warn" data-i18n="demos.badge">100% Synthetic Demo Data</span>
+        </div>
+
+        <!-- macOS / Browser-style App Window Showcase Frame -->
+        <div class="pf-app-window" data-reveal style="--reveal-delay: 80ms">
+          <div class="pf-window-chrome">
+            <div class="pf-window-dots" aria-hidden="true">
+              <span class="pf-win-dot pf-win-dot-close"></span>
+              <span class="pf-win-dot pf-win-dot-min"></span>
+              <span class="pf-win-dot pf-win-dot-max"></span>
+            </div>
+
+            <div class="pf-window-url mono" aria-label="Demo application URL">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>demo.surasane.dev/smart-factory</span>
+            </div>
+
+            <div class="pf-window-actions">
+              <div class="pf-seg pf-seg-compact" role="group" aria-label="UI Density">
+                <button type="button" class="pf-seg-btn" data-density-btn="comfort" aria-pressed="true" data-i18n="density.comfort">Comfort</button>
+                <button type="button" class="pf-seg-btn" data-density-btn="compact" aria-pressed="false" data-i18n="density.compact">Compact</button>
+              </div>
+              <span class="pf-badge pf-badge-ok mono">DEMO PLANT</span>
+            </div>
+          </div>
+
+          <div class="pf-window-tabs-bar">
+            <div class="pf-pill-tabs" role="tablist" aria-label="Interactive Demos">
+              <button type="button" class="pf-pill-tab" id="tab-oee" role="tab" aria-selected="true" aria-controls="panel-oee" data-demo-tab="oee">
+                <span class="pf-pill-num mono">01</span>
+                <span data-i18n="demos.tab1">Smart OEE &amp; Factory HMI</span>
+              </button>
+              <button type="button" class="pf-pill-tab" id="tab-4m" role="tab" aria-selected="false" aria-controls="panel-4m" data-demo-tab="4m">
+                <span class="pf-pill-num mono">02</span>
+                <span data-i18n="demos.tab2">4M Master &amp; Org Chart</span>
+              </button>
+              <button type="button" class="pf-pill-tab" id="tab-ui" role="tab" aria-selected="false" aria-controls="panel-ui" data-demo-tab="ui">
+                <span class="pf-pill-num mono">03</span>
+                <span data-i18n="demos.tab3">UI Design System</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pf-demo-stage">
+            <div class="pf-demo-panel" id="panel-oee" role="tabpanel" aria-labelledby="tab-oee">
+              <div id="demo-oee" class="pf-demo-mount">
+                <div class="pf-demo-placeholder">Loading Smart OEE &amp; Factory HMI Simulator...</div>
+              </div>
+            </div>
+
+            <div class="pf-demo-panel" id="panel-4m" role="tabpanel" aria-labelledby="tab-4m" hidden>
+              <div id="demo-4m" class="pf-demo-mount">
+                <div class="pf-demo-placeholder">Loading 4M Master Data &amp; Org Chart...</div>
+              </div>
+            </div>
+
+            <div class="pf-demo-panel" id="panel-ui" role="tabpanel" aria-labelledby="tab-ui" hidden>
+              <div id="demo-ui" class="pf-demo-mount">
+                <div class="pf-demo-placeholder">Loading UI Design System Playground...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Case Studies Grid -->
+    <section class="pf-section" id="case-studies">
+      <div class="pf-container">
+        <div class="pf-section-head" data-reveal>
+          <div>
+            <div class="pf-kicker" data-i18n="cases.kicker">Anonymized Engineering Impact</div>
+            <h2 class="pf-section-title" data-i18n="cases.title">Engineering Case Studies</h2>
+            <p class="pf-section-sub" data-i18n="cases.sub">
+              Representative shop-floor digital transformation systems generalized from high-volume Tier-1 automotive manufacturing environments.
+            </p>
+          </div>
+        </div>
+
+        <div class="pf-cases-grid">
+          <!-- Case 1 -->
+          <article class="pf-case-card" data-reveal style="--reveal-delay: 0ms">
+            <div class="pf-case-cover">
+              <div id="case-img-1" class="pf-case-art" aria-hidden="true"></div>
+              <span class="pf-case-cover-tag mono">CASE 01</span>
+            </div>
+            <div class="pf-case-body">
+              <div class="pf-case-meta">
+                <span class="pf-badge pf-badge-info" data-i18n="cases.c1.tag">Core Platform</span>
+              </div>
+              <h3 class="pf-case-title" data-i18n="cases.c1.title">Multi-Department Smart Factory Core Platform</h3>
+              <div class="pf-case-points">
+                <div class="pf-case-point">
+                  <span class="pf-case-label" data-i18n="cases.problem">Problem</span>
+                  <p class="pf-case-text" data-i18n="cases.c1.problem">
+                    Disconnected spreadsheets across Production, Maintenance, Quality, and Store caused duplicate master data and conflicting KPI formulas.
+                  </p>
+                </div>
+                <div class="pf-case-point">
+                  <span class="pf-case-label" data-i18n="cases.arch">Architecture</span>
+                  <p class="pf-case-text" data-i18n="cases.c1.arch">
+                    Modular Rust &amp; PostgreSQL platform with a single 4M schema, server-first business rules, Cost-Center RBAC, and shared 3-layer UI tokens.
+                  </p>
+                </div>
+                <div class="pf-case-point pf-case-point-impact">
+                  <span class="pf-case-label" data-i18n="cases.impact">Impact</span>
+                  <p class="pf-case-text" data-i18n="cases.c1.impact">
+                    Established one source of truth plant-wide, accelerated new module rollouts, and eliminated manual cross-shift re-entry.
+                  </p>
+                </div>
+              </div>
+              <div class="pf-case-foot">
+                <span class="pf-chip mono">Rust / Axum</span>
+                <span class="pf-chip mono">PostgreSQL</span>
+                <span class="pf-chip mono">RBAC</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 2 -->
+          <article class="pf-case-card" data-reveal style="--reveal-delay: 90ms">
+            <div class="pf-case-cover">
+              <div id="case-img-2" class="pf-case-art" aria-hidden="true"></div>
+              <span class="pf-case-cover-tag mono">CASE 02</span>
+            </div>
+            <div class="pf-case-body">
+              <div class="pf-case-meta">
+                <span class="pf-badge pf-badge-ok" data-i18n="cases.c2.tag">OEE &amp; Telemetry</span>
+              </div>
+              <h3 class="pf-case-title" data-i18n="cases.c2.title">Real-Time OEE &amp; Breakdown Analytics</h3>
+              <div class="pf-case-points">
+                <div class="pf-case-point">
+                  <span class="pf-case-label" data-i18n="cases.problem">Problem</span>
+                  <p class="pf-case-text" data-i18n="cases.c2.problem">
+                    Paper tally sheets hid micro-stoppages, die changeover overruns, and recurring press faults until end-of-shift reviews.
+                  </p>
+                </div>
+                <div class="pf-case-point">
+                  <span class="pf-case-label" data-i18n="cases.arch">Architecture</span>
+                  <p class="pf-case-text" data-i18n="cases.c2.arch">
+                    Edge PLC signal capture driving a live state engine (RUN / SETUP / BREAKDOWN), real-time A×P×Q math, and 100vh Factory HMI Andon screens.
+                  </p>
+                </div>
+                <div class="pf-case-point pf-case-point-impact">
+                  <span class="pf-case-label" data-i18n="cases.impact">Impact</span>
+                  <p class="pf-case-text" data-i18n="cases.c2.impact">
+                    Delivered instant shop-floor bottleneck visibility, faster maintenance dispatch, and accurate Pareto logs for SMED &amp; TPM teams.
+                  </p>
+                </div>
+              </div>
+              <div class="pf-case-foot">
+                <span class="pf-chip mono">PLC / Edge</span>
+                <span class="pf-chip mono">Factory HMI</span>
+                <span class="pf-chip mono">OEE Engine</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 3 -->
+          <article class="pf-case-card" data-reveal style="--reveal-delay: 180ms">
+            <div class="pf-case-cover">
+              <div id="case-img-3" class="pf-case-art" aria-hidden="true"></div>
+              <span class="pf-case-cover-tag mono">CASE 03</span>
+            </div>
+            <div class="pf-case-body">
+              <div class="pf-case-meta">
+                <span class="pf-badge pf-badge-warn" data-i18n="cases.c3.tag">4M &amp; Inventory</span>
+              </div>
+              <h3 class="pf-case-title" data-i18n="cases.c3.title">4M Master Data &amp; Consumable Inventory Control</h3>
+              <div class="pf-case-points">
+                <div class="pf-case-point">
+                  <span class="pf-case-label" data-i18n="cases.problem">Problem</span>
+                  <p class="pf-case-text" data-i18n="cases.c3.problem">
+                    Unlinked machine/die registries and informal consumable tracking triggered line-side stockouts and excess safety stock.
+                  </p>
+                </div>
+                <div class="pf-case-point">
+                  <span class="pf-case-label" data-i18n="cases.arch">Architecture</span>
+                  <p class="pf-case-text" data-i18n="cases.c3.arch">
+                    Plant &rarr; Division &rarr; Section hierarchy linked to Machines/Dies/Jigs, automated Min/Max status alerts, and auditable movement logs.
+                  </p>
+                </div>
+                <div class="pf-case-point pf-case-point-impact">
+                  <span class="pf-case-label" data-i18n="cases.impact">Impact</span>
+                  <p class="pf-case-text" data-i18n="cases.c3.impact">
+                    Prevented unplanned consumable shortages, enforced clean 4M traceability, and streamlined monthly stock reconciliation.
+                  </p>
+                </div>
+              </div>
+              <div class="pf-case-foot">
+                <span class="pf-chip mono">4M Master</span>
+                <span class="pf-chip mono">Min / Max</span>
+                <span class="pf-chip mono">Audit Logs</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fluid Career Timeline -->
+    <section class="pf-section pf-section-alt" id="career">
+      <div class="pf-container">
+        <div class="pf-career-layout">
+          <div class="pf-career-intro" data-reveal>
+            <div class="pf-kicker" data-i18n="timeline.kicker">Career Progression</div>
+            <h2 class="pf-section-title" data-i18n="timeline.heading">From Shop-Floor Process to Full-Stack Systems</h2>
+            <p class="pf-section-sub" data-i18n="timeline.sub">
+              A decade inside Tier-1 automotive stamping and assembly plants—progressing from hands-on press line engineering to architecting end-to-end Smart Factory platforms.
+            </p>
+            <div class="pf-career-pillars">
+              <div class="pf-pillar-item">
+                <span class="pf-pillar-num mono">01</span>
+                <div>
+                  <div class="pf-pillar-title" data-i18n="arch.p1.title">3-Layer Zero-Hex Tokens</div>
+                  <div class="pf-pillar-desc" data-i18n="arch.p1.desc">One design grammar from office desks to 55-inch Factory HMI Andon displays.</div>
+                </div>
+              </div>
+              <div class="pf-pillar-item">
+                <span class="pf-pillar-num mono">02</span>
+                <div>
+                  <div class="pf-pillar-title" data-i18n="arch.p2.title">Server-First Business Rules</div>
+                  <div class="pf-pillar-desc" data-i18n="arch.p2.desc">OEE math, Min/Max thresholds, and RBAC live once on the server—never duplicated.</div>
+                </div>
+              </div>
+              <div class="pf-pillar-item">
+                <span class="pf-pillar-num mono">03</span>
+                <div>
+                  <div class="pf-pillar-title" data-i18n="arch.p3.title">Strict Module Boundaries</div>
+                  <div class="pf-pillar-desc" data-i18n="arch.p3.desc">Independent department modules share canonical 4M tables without tangled dependencies.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ol class="pf-timeline" data-reveal style="--reveal-delay: 100ms">
+            <li class="pf-timeline-item is-current">
+              <div class="pf-timeline-node" aria-hidden="true"></div>
+              <div class="pf-timeline-card">
+                <div class="pf-timeline-top">
+                  <span class="pf-timeline-period mono">2022 &ndash; Present</span>
+                  <span class="pf-badge pf-badge-ok" data-i18n="timeline.org">Tier-1 Automotive Plant</span>
+                </div>
+                <h3 class="pf-timeline-role" data-i18n="timeline.r3.role">Smart Factory &amp; Production Systems Engineer</h3>
+                <p class="pf-timeline-desc" data-i18n="timeline.r3.desc">
+                  Architecting unified shop-floor software platforms (Rust, TypeScript, PostgreSQL) covering real-time OEE telemetry, 4M master data, preventive maintenance, and 3-mode Factory HMI standards.
+                </p>
+              </div>
+            </li>
+
+            <li class="pf-timeline-item">
+              <div class="pf-timeline-node" aria-hidden="true"></div>
+              <div class="pf-timeline-card">
+                <div class="pf-timeline-top">
+                  <span class="pf-timeline-period mono">2018 &ndash; 2022</span>
+                  <span class="pf-badge" data-i18n="timeline.org">Tier-1 Automotive Plant</span>
+                </div>
+                <h3 class="pf-timeline-role" data-i18n="timeline.r2.role">Senior Production &amp; Lean Improvement Engineer</h3>
+                <p class="pf-timeline-desc" data-i18n="timeline.r2.desc">
+                  Led OEE loss-tree analysis, SMED die changeover reduction, MTBF/MTTR breakdown elimination, and standardized 4M change management across press and assembly lines.
+                </p>
+              </div>
+            </li>
+
+            <li class="pf-timeline-item">
+              <div class="pf-timeline-node" aria-hidden="true"></div>
+              <div class="pf-timeline-card">
+                <div class="pf-timeline-top">
+                  <span class="pf-timeline-period mono">2014 &ndash; 2018</span>
+                  <span class="pf-badge" data-i18n="timeline.org">Tier-1 Automotive Plant</span>
+                </div>
+                <h3 class="pf-timeline-role" data-i18n="timeline.r1.role">Production &amp; Stamping Process Engineer</h3>
+                <p class="pf-timeline-desc" data-i18n="timeline.r1.desc">
+                  Managed tandem &amp; progressive stamping operations, cycle-time balancing, die/jig readiness, and quality defect containment on high-volume automotive lines.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Bento Grid -->
+    <section class="pf-section" id="skills">
+      <div class="pf-container">
+        <div class="pf-section-head" data-reveal>
+          <div>
+            <div class="pf-kicker" data-i18n="skills.kicker">Cross-Disciplinary Capability</div>
+            <h2 class="pf-section-title" data-i18n="skills.title">Skills &amp; Architecture Stack</h2>
+            <p class="pf-section-sub" data-i18n="skills.sub">
+              Combining practical automotive shop-floor engineering with production-grade full-stack software development.
+            </p>
+          </div>
+        </div>
+
+        <div class="pf-bento-grid">
+          <!-- Bento 1: Manufacturing & Lean (Span 7) -->
+          <div class="pf-bento-card pf-bento-wide" data-reveal style="--reveal-delay: 0ms">
+            <div class="pf-bento-head">
+              <div>
+                <span class="pf-bento-eyebrow mono">DOMAIN 01</span>
+                <h3 class="pf-bento-title" data-i18n="skills.mfg.title">Manufacturing &amp; Lean Engineering</h3>
+              </div>
+              <span class="pf-badge pf-badge-ok" data-i18n="skills.mfg.badge">Shop Floor · 10+ yrs</span>
+            </div>
+            <div class="pf-skill-bars">
+              <div class="pf-skill-row">
+                <div class="pf-skill-row-top">
+                  <span class="pf-skill-name" data-i18n="skills.mfg.s1">Automotive Stamping &amp; Assembly Operations</span>
+                  <span class="pf-skill-meta mono">10+ yrs</span>
+                </div>
+                <div class="pf-skill-track"><div class="pf-skill-fill" style="--skill-pct: 96%;"></div></div>
+              </div>
+              <div class="pf-skill-row">
+                <div class="pf-skill-row-top">
+                  <span class="pf-skill-name" data-i18n="skills.mfg.s2">OEE Loss-Tree, SMED &amp; Cycle-Time Balancing</span>
+                  <span class="pf-skill-meta mono">Expert</span>
+                </div>
+                <div class="pf-skill-track"><div class="pf-skill-fill" style="--skill-pct: 94%;"></div></div>
+              </div>
+              <div class="pf-skill-row">
+                <div class="pf-skill-row-top">
+                  <span class="pf-skill-name" data-i18n="skills.mfg.s3">4M Change Management &amp; Master Data Governance</span>
+                  <span class="pf-skill-meta mono">Expert</span>
+                </div>
+                <div class="pf-skill-track"><div class="pf-skill-fill" style="--skill-pct: 92%;"></div></div>
+              </div>
+              <div class="pf-skill-row">
+                <div class="pf-skill-row-top">
+                  <span class="pf-skill-name" data-i18n="skills.mfg.s4">TPM, Breakdown Analysis (MTBF / MTTR) &amp; IATF 16949</span>
+                  <span class="pf-skill-meta mono">Advanced</span>
+                </div>
+                <div class="pf-skill-track"><div class="pf-skill-fill" style="--skill-pct: 89%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento 2: OT / Edge & HMI (Span 5) -->
+          <div class="pf-bento-card pf-bento-narrow pf-bento-accent" data-reveal style="--reveal-delay: 80ms">
+            <div class="pf-bento-head">
+              <div>
+                <span class="pf-bento-eyebrow mono">DOMAIN 02</span>
+                <h3 class="pf-bento-title" data-i18n="skills.ot.title">OT Telemetry &amp; Factory HMI</h3>
+              </div>
+              <span class="pf-badge pf-badge-warn" data-i18n="skills.ot.badge">Edge / HMI</span>
+            </div>
+            <p class="pf-bento-desc" data-i18n="skills.ot.desc">
+              Real-time PLC cycle capture, press stroke counters, die ID verification, and zero-scroll 100vh Andon screens built for harsh shop-floor visibility.
+            </p>
+            <div class="pf-bento-tags">
+              <span class="pf-chip mono">PLC Signals</span>
+              <span class="pf-chip mono">100vh HMI</span>
+              <span class="pf-chip mono">Andon TV</span>
+              <span class="pf-chip mono">SSE / Live</span>
+              <span class="pf-chip mono">Poka-Yoke</span>
+              <span class="pf-chip mono">State Engine</span>
+            </div>
+          </div>
+
+          <!-- Bento 3: Design Systems & Architecture (Span 5) -->
+          <div class="pf-bento-card pf-bento-narrow" data-reveal style="--reveal-delay: 120ms">
+            <div class="pf-bento-head">
+              <div>
+                <span class="pf-bento-eyebrow mono">DOMAIN 03</span>
+                <h3 class="pf-bento-title" data-i18n="skills.ds.title">UI Systems &amp; Architecture</h3>
+              </div>
+              <span class="pf-badge pf-badge-info" data-i18n="skills.ds.badge">Standards</span>
+            </div>
+            <p class="pf-bento-desc" data-i18n="skills.ds.desc">
+              3-layer zero-hex CSS tokens, 9-state 0px-shift controls, sticky data tables, and strict server-side domain boundaries across plant modules.
+            </p>
+            <div class="pf-bento-tags">
+              <span class="pf-chip mono">3-Layer Tokens</span>
+              <span class="pf-chip mono">Light / Dark / HMI</span>
+              <span class="pf-chip mono">WCAG Contrast</span>
+              <span class="pf-chip mono">0px Shift</span>
+              <span class="pf-chip mono">RBAC</span>
+            </div>
+          </div>
+
+          <!-- Bento 4: Full-Stack Software Tech (Span 7) -->
+          <div class="pf-bento-card pf-bento-wide" data-reveal style="--reveal-delay: 180ms">
+            <div class="pf-bento-head">
+              <div>
+                <span class="pf-bento-eyebrow mono">DOMAIN 04</span>
+                <h3 class="pf-bento-title" data-i18n="skills.tech.title">Full-Stack Industrial Software</h3>
+              </div>
+              <span class="pf-badge pf-badge-info" data-i18n="skills.tech.badge">Production</span>
+            </div>
+            <div class="pf-skill-bars">
+              <div class="pf-skill-row">
+                <div class="pf-skill-row-top">
+                  <span class="pf-skill-name" data-i18n="skills.tech.s1">Rust (Axum, Leptos WASM, SQLx, Askama)</span>
+                  <span class="pf-skill-meta mono">Production</span>
+                </div>
+                <div class="pf-skill-track"><div class="pf-skill-fill pf-fill-info" style="--skill-pct: 91%;"></div></div>
+              </div>
+              <div class="pf-skill-row">
+                <div class="pf-skill-row-top">
+                  <span class="pf-skill-name" data-i18n="skills.tech.s2">TypeScript / JavaScript / Node.js / React</span>
+                  <span class="pf-skill-meta mono">Production</span>
+                </div>
+                <div class="pf-skill-track"><div class="pf-skill-fill pf-fill-info" style="--skill-pct: 92%;"></div></div>
+              </div>
+              <div class="pf-skill-row">
+                <div class="pf-skill-row-top">
+                  <span class="pf-skill-name" data-i18n="skills.tech.s3">PostgreSQL Schema Design, Migrations &amp; Query Tuning</span>
+                  <span class="pf-skill-meta mono">Production</span>
+                </div>
+                <div class="pf-skill-track"><div class="pf-skill-fill pf-fill-info" style="--skill-pct: 90%;"></div></div>
+              </div>
+              <div class="pf-skill-row">
+                <div class="pf-skill-row-top">
+                  <span class="pf-skill-name" data-i18n="skills.tech.s5">Design Systems, Responsive Web &amp; Offline-Capable Assets</span>
+                  <span class="pf-skill-meta mono">Architecture</span>
+                </div>
+                <div class="pf-skill-track"><div class="pf-skill-fill pf-fill-info" style="--skill-pct: 94%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modern Contact CTA Banner -->
+    <section class="pf-section pf-section-cta" id="contact">
+      <div class="pf-container">
+        <div class="pf-cta-banner" data-reveal>
+          <div class="pf-cta-glow" aria-hidden="true"></div>
+          <div class="pf-cta-content">
+            <div class="pf-eyebrow pf-eyebrow-cta">
+              <span class="pf-pulse-dot" aria-hidden="true"></span>
+              <span data-i18n="cta.kicker">Get In Touch</span>
+            </div>
+            <h2 class="pf-cta-title" data-i18n="cta.title">Let&rsquo;s Build Resilient Smart Factory Systems</h2>
+            <p class="pf-cta-sub" data-i18n="cta.sub">
+              Interested in shop-floor digitalization, real-time OEE telemetry, 4M master platforms, or industrial full-stack engineering? Reach out directly.
+            </p>
+            <div class="pf-cta-actions">
+              <a class="pf-btn pf-btn-primary pf-btn-lg" href="mailto:surasane.green@gmail.com">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span>surasane.green@gmail.com</span>
+              </a>
+              <a class="pf-btn pf-btn-ghost pf-btn-lg" href="https://github.com/surasane-tho" target="_blank" rel="noopener noreferrer">
+                <span>github.com/surasane-tho &nearr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Clean Footer -->
+  <footer class="pf-footer" role="contentinfo">
+    <div class="pf-container pf-footer-inner">
+      <div class="pf-footer-brand">
+        <span class="pf-footer-name">Surasane Thongsan</span>
+        <span class="pf-footer-sep" aria-hidden="true">&middot;</span>
+        <span class="pf-footer-role" data-i18n="brand.role">Smart Factory &amp; Production Engineer</span>
+      </div>
+      <p class="pf-footer-note" data-i18n="footer.note">
+        Public portfolio showcase. All live demo metrics, machine codes, cost centers, and personnel records are 100% synthetic demonstration data.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts loaded in strict order -->
+  <script src="assets/visuals.js"></script>
+  <script src="assets/demo-oee.js"></script>
+  <script src="assets/demo-master.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
